@@ -1,8 +1,10 @@
-v0.5.1 [unreleased]
+v0.5.1 [packaged]
 
 - Add the optional truck pool eligibility API. KPIE 0.10.4 uses it to exclude Fishermen and Fishing Boats alongside Foragers and Miners. Haulers and Cart Haulers remain eligible. The original Forager and Miner exclusions also apply when paired with older KPIE versions.
 
 - Store global settings in `ModConfigs/AutoForestryDesignations/AFDsettings.json` so in-game mod updates preserve them. Copy an existing settings file on first load.
+
+- Release checks verified all 16 ZIP entries and eight locale files. The Release DLL passed KPIE compatibility and settings migration checks using committed AutoHelpers source (5dbbb7c). The build completed with a warning that the sandbox could not reach NuGet vulnerability metadata.
 
 v0.5.0 [released]
 
