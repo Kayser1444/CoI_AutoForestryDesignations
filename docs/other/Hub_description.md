@@ -2,11 +2,7 @@
 
 # 🌲 Automatic Forestry Designations
 
-> **Why is the code analysis red?**
->
-> To handle the transition to Update 4.3 gracefully, the mod temporarily ships with a loader DLL that selects the compatible mod DLL based on the installed version of the base game.
-
-*Forestry for Professional Captains*
+***Forestry for Lazy Captains***
 
 ## Overview
 
@@ -15,8 +11,6 @@
 Select a Forestry Tower and use **Create designations** to scan its area and fill eligible ground automatically. The integrated **Forestry Information** panel reports tree count, maturity, sustainable yield, and growth distribution, with interactive controls for highlighting trees and toggling harvest designations.
 
 All tower settings are persisted in the vanilla save file. The mod can be added to or removed from games at any time. 100% open source.
-
-For automated mining designations, see [Automatic Terrain Designations](https://coigame.com/Mod/4/Kaysers-Automatic-Terrain-Designations).
 
 ## ✨ Feature List
 
