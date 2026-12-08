@@ -1,4 +1,4 @@
-v0.5.1 [packaged]
+v0.5.1 [released]
 
 - Add the optional truck pool eligibility API. KPIE 0.10.4 uses it to exclude Fishermen and Fishing Boats alongside Foragers and Miners. Haulers and Cart Haulers remain eligible. The original Forager and Miner exclusions also apply when paired with older KPIE versions.
 
