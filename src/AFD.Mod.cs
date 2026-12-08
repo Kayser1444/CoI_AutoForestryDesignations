@@ -11,6 +11,7 @@ using System.Threading;
 using HarmonyLib;
 using Mafi;
 using Mafi.Collections;
+using Mafi.Core;
 using Mafi.Core.Buildings.Forestry;
 using Mafi.Core.Buildings.VehicleDepots;
 using Mafi.Core.Vehicles.TreeHarvesters;
@@ -221,7 +222,8 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
             DepotCache.Start(entitiesManager, m_gameLoopEvents);
             m_entitiesManager.EntityRemoved.AddNonSaveable(this, onEntityRemoved);
 
-            AutoForestryDesignation.SetModRootDirectoryPath(Manifest.RootDirectoryPath);
+            AutoForestryDesignation.SetModPaths(
+                Manifest.RootDirectoryPath, resolver.Resolve<IFileSystemHelper>().GameDataRootDirPath, Manifest.Id);
             AutoForestryDesignation.Initialize(
                 desigManager,
                 protosDb,

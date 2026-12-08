@@ -1,5 +1,9 @@
 v0.5.1 [unreleased]
 
+- Add the optional truck pool eligibility API. KPIE 0.10.4 uses it to exclude Fishermen and Fishing Boats alongside Foragers and Miners. Haulers and Cart Haulers remain eligible. The original Forager and Miner exclusions also apply when paired with older KPIE versions.
+
+- Store global settings in `ModConfigs/AutoForestryDesignations/AFDsettings.json` so in-game mod updates preserve them. Copy an existing settings file on first load.
+
 v0.5.0 [released]
 
 - Bundle Harmony 2.4.3 with MonoMod.Core 1.3.6, which includes the Unity Mono detour fix for affected Proton configurations. Keep the version aligned across ATD, AFD, BDT, and KPIE because the game can reuse the first loaded copy.

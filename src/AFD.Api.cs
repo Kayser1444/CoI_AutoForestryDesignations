@@ -19,15 +19,28 @@ namespace AutoForestryDesignations
     /// IAreaManagingTower implementation.
     ///
     /// Requirements:
-    ///  - AutoForestryDesignations must be loaded and initialized before calling these methods.
+    ///  - AutoForestryDesignations must be initialized except for truck pool registration.
     /// </summary>
     public static class AutoForestryDesignationsApi
     {
         /// <summary>
         /// Returns true once AutoForestryDesignations has finished initializing.
-        /// Check this before calling any other API method from early-init code.
+        /// Truck pool registration is available before initialization.
         /// </summary>
         public static bool IsInitialized => AutoForestryDesignation.IsInitialized;
+
+        /// <summary>
+        /// Registers a truck prototype before initialization. Eligibility defaults to true
+        /// except for legacy KPIE specialist exclusions.
+        /// The last registration for an ID wins.
+        /// </summary>
+        public static void RegisterTruckPoolEligibility(string prototypeId, bool eligible)
+        {
+            if (string.IsNullOrWhiteSpace(prototypeId))
+                throw new ArgumentException("A truck prototype ID is required.", nameof(prototypeId));
+
+            TowerTruckAssignments.RegisterEligibility(prototypeId, eligible);
+        }
 
         /// <summary>
         /// Scans the given tower's area and creates forestry designations.

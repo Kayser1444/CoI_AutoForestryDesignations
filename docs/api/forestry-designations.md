@@ -13,7 +13,23 @@ bool IsInitialized
 ```
 
 Returns `true` once AFD has finished initializing. Check this before calling any
-other API method from early-init code.
+designation or panel method from early-init code.
+
+## Forestry tower truck pool
+
+```csharp
+void RegisterTruckPoolEligibility(string prototypeId, bool eligible)
+```
+
+Call during prototype registration, before AFD restores tower assignments.
+This method works even when `IsInitialized` is false. Pass the exact, case-sensitive
+truck prototype ID and `false` to exclude a specialist. Passing `true` restores
+normal eligibility without assigning a truck to a tower.
+
+Prototypes are eligible by default, with legacy exclusions for KPIE Foragers and Miners.
+The last call for an ID wins. Registrations
+remain in memory across world assignment resets and are never saved. Register
+at startup because changing eligibility does not immediately reassign trucks.
 
 ---
 

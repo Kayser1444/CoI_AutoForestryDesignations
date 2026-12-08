@@ -177,7 +177,7 @@ namespace AutoForestryDesignations
         public static bool ForestryTowerCanVehicleBeAssignedPrefix(ForestryTower __instance, DynamicEntityProto vehicleProto, ref bool __result)
         {
             if (!GetTowerTruckPoolingEnabled(__instance)) return true;
-            if (vehicleProto is TruckProto truckProto && s_protosDb != null)
+            if (vehicleProto is TruckProto truckProto && s_protosDb != null && TowerTruckAssignments.IsEligible(truckProto.Id.Value))
             {
                 bool isSupported = s_protosDb.All<TreeHarvesterProto>().Any(h => h.IsTruckSupported(truckProto));
                 if (isSupported)

@@ -129,7 +129,7 @@ public sealed class AfdConsoleCommands
         return $"[AFD] ForestryInformationPanelCollapsed set to {AutoForestryDesignationsMod.ForestryInformationPanelCollapsed}.";
     }
 
-    [ConsoleCommand(false, false, "Saves current AFD global settings to AFDsettings.json in the mod folder.", null)]
+    [ConsoleCommand(false, false, "Saves current AFD global settings to AFDsettings.json under the game's ModConfigs folder.", null)]
     private string afdSaveSettings()
     {
         if (AutoForestryDesignation.TrySaveSettings(out string path))

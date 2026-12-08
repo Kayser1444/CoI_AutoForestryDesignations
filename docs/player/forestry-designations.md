@@ -80,4 +80,4 @@ The **Forestry information** panel gives a live read of tree data inside the tow
 
 ## Configuration file
 
-`AFDsettings.json` in the mod folder sets global defaults for per-tower settings. World-level settings are saved in the vanilla mod cache. Changes to the settings file take effect on the next game load. If the file is missing it is regenerated with built-in defaults on startup.
+`%APPDATA%\Captain of Industry\ModConfigs\AutoForestryDesignations\AFDsettings.json` holds global defaults for per-tower settings on Windows. If the old file is still in the mod folder on first load, AFD copies it to the new location. World-level settings are saved in the vanilla mod cache. Changes to the settings file take effect on the next game load. If the file is missing it is regenerated with built-in defaults on startup.

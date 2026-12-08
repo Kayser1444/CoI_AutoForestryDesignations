@@ -26,6 +26,30 @@ namespace AutoForestryDesignations
     {
         private static readonly object s_lock = new object();
 
+        // Prototype policy survives ClearAll, which only resets world assignments.
+        private static readonly HashSet<string> s_excludedPrototypes = new HashSet<string>(StringComparer.Ordinal)
+        {
+            // Preserve exclusions for KPIE releases that predate the registration API.
+            "KPIE_Forager",
+            "KPIE_Miner",
+        };
+
+        internal static void RegisterEligibility(string prototypeId, bool eligible)
+        {
+            lock (s_lock)
+            {
+                if (eligible) s_excludedPrototypes.Remove(prototypeId);
+                else s_excludedPrototypes.Add(prototypeId);
+            }
+        }
+
+        private static bool IsEligible(Truck truck) => IsEligible(truck.Prototype.Id.Value);
+
+        internal static bool IsEligible(string prototypeId)
+        {
+            lock (s_lock) return !s_excludedPrototypes.Contains(prototypeId);
+        }
+
         // TowerId -> Set of TruckIds pseudo-assigned to that tower
         private static readonly Dictionary<EntityId, HashSet<EntityId>> s_towerTrucks = new Dictionary<EntityId, HashSet<EntityId>>();
 
@@ -145,8 +169,7 @@ namespace AutoForestryDesignations
                 foreach (var truck in trucks)
                 {
                     if (truck == null || !truck.Id.IsValid) continue;
-                    // KPIE specialists have their own tower jobs, never pooled cargo work.
-                    if (truck.Prototype.Id.Value == "KPIE_Forager" || truck.Prototype.Id.Value == "KPIE_Miner") continue;
+                    if (!IsEligible(truck)) continue;
 
                     // Unassign from previous tower if needed
                     if (s_truckToTower.TryGetValue(truck.Id, out var oldTowerId))
@@ -303,7 +326,7 @@ namespace AutoForestryDesignations
                     foreach (var truck in trucks)
                     {
                         if (truck == null || truck.IsDestroyed || !truck.Id.IsValid) continue;
-                        if (truck.Prototype.Id.Value == "KPIE_Forager" || truck.Prototype.Id.Value == "KPIE_Miner") continue;
+                        if (!IsEligible(truck)) continue;
 
                         if (!s_towerTrucks.TryGetValue(tower.Id, out var set))
                         {
@@ -349,7 +372,7 @@ namespace AutoForestryDesignations
                     foreach (var truckId in pair.Value)
                     {
                         if (!entitiesManager.TryGetEntity<Truck>(truckId, out var truck) || truck.IsDestroyed
-                            || truck.Prototype.Id.Value == "KPIE_Forager" || truck.Prototype.Id.Value == "KPIE_Miner")
+                            || !IsEligible(truck))
                         {
                             deadTrucks.Add(truckId);
                         }
@@ -426,7 +449,7 @@ namespace AutoForestryDesignations
                 foreach (var truckId in truckIds)
                 {
                     if (entitiesManager.TryGetEntity<Truck>(truckId, out var truck) && !truck.IsDestroyed
-                        && truck.Prototype.Id.Value != "KPIE_Forager" && truck.Prototype.Id.Value != "KPIE_Miner")
+                        && IsEligible(truck))
                     {
                         validTrucks.Add(truck);
                     }
@@ -448,7 +471,7 @@ namespace AutoForestryDesignations
                 }
 
                 // Build a set of pool truck IDs for quick membership checks
-                var poolTruckIdSet = new HashSet<EntityId>(truckIds);
+                var poolTruckIdSet = new HashSet<EntityId>(validTrucks.Select(t => t.Id));
 
                 // Count current pool trucks per harvester (excluding non-pool trucks)
                 var currentPoolCount = new Dictionary<TreeHarvester, int>();

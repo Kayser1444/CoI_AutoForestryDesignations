@@ -8,9 +8,9 @@
 // is included by mistake, I intend to correct it promptly upon discovery or notice.
 // Auto Forestry Designations - Settings Loading and Parsing
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using CoI.AutoHelpers.Settings;
 using Mafi;
 
 namespace AutoForestryDesignations
@@ -20,7 +20,7 @@ namespace AutoForestryDesignations
         private const string SETTINGS_FILE_NAME = "AFDsettings.json";
 
         private static bool s_settingsLoadAttempted;
-        private static string? s_loadedSettingsPath;
+        private static string? s_savedSettingsPath;
 
         private static void LoadSettingsFromJson()
         {
@@ -28,148 +28,56 @@ namespace AutoForestryDesignations
 
             try
             {
-                string? settingsPath = ResolveSettingsPath();
-                if (string.IsNullOrWhiteSpace(settingsPath) || !File.Exists(settingsPath))
+                string? destination = SavedSettingsPath;
+                if (destination == null)
                 {
-                    string? genPath = SavedSettingsPath;
-                    if (!string.IsNullOrWhiteSpace(genPath))
+                    s_log.Warning($"{SETTINGS_FILE_NAME} path is unavailable; using built-in defaults.");
+                    return;
+                }
+
+                string settingsPath = destination;
+                if (!File.Exists(destination))
+                {
+                    string? legacyPath = ResolveLegacySettingsPath();
+                    if (legacyPath != null)
                     {
                         try
                         {
-                            File.WriteAllText(genPath, BuildSettingsJson());
-                            s_loadedSettingsPath = genPath;
-                            s_log.Warning($"{SETTINGS_FILE_NAME} not found - defaults written to: {genPath}");
+                            if (ModSettingsFile.TryMigrate(legacyPath, destination))
+                                s_log.Info($"Migrated {SETTINGS_FILE_NAME} to: {destination}");
                         }
-                        catch (Exception writeEx)
+                        catch (Exception ex)
                         {
-                            s_loadedSettingsPath = null;
-                            s_log.Warning($"Could not write default {SETTINGS_FILE_NAME}: {writeEx.Message}");
+                            s_log.Warning($"Could not move {SETTINGS_FILE_NAME} to {destination}: {ex.Message}. Reading {legacyPath}.");
+                            settingsPath = legacyPath;
                         }
                     }
-                    else
+                    else if (ModSettingsFile.Write(destination, BuildSettingsJson(), overwrite: false))
                     {
-                        s_loadedSettingsPath = null;
-                        s_log.Warning($"{SETTINGS_FILE_NAME} not found and mod root path is unknown; using built-in defaults.");
+                        s_log.Warning($"{SETTINGS_FILE_NAME} not found; defaults written to: {destination}");
+                        return;
                     }
-                    return;
                 }
 
                 string json = File.ReadAllText(settingsPath);
                 string? fileVersion = ParseSettingsJson(json);
-                s_loadedSettingsPath = settingsPath;
-
-                if (fileVersion != AutoForestryDesignationsMod.ModVersion)
-                {
-                    if (TrySaveSettings(out string migratedPath))
-                        s_log.Warning($"{SETTINGS_FILE_NAME} migrated to version {AutoForestryDesignationsMod.ModVersion}: {migratedPath}");
-                }
+                bool needsRewrite = fileVersion != AutoForestryDesignationsMod.ModVersion;
+                if (settingsPath == destination && needsRewrite && TrySaveSettings(out string migratedPath))
+                    s_log.Info($"Updated {SETTINGS_FILE_NAME} format: {migratedPath}");
             }
             catch (Exception ex)
             {
-                s_loadedSettingsPath = null;
                 s_log.Warning($"Failed to load {SETTINGS_FILE_NAME}: {ex.Message}");
             }
         }
 
-        private static string? ResolveSettingsPath()
+        private static string? ResolveLegacySettingsPath()
         {
-            var rootDirs = new List<string>();
+            if (string.IsNullOrWhiteSpace(s_modRootDirectoryPath))
+                return null;
 
-            try { TryAddCandidateRoot(rootDirs, s_modRootDirectoryPath); } catch { }
-            try { TryAddCandidateRoot(rootDirs, typeof(AutoForestryDesignation).Assembly.Location); } catch { }
-
-            try
-            {
-                string? codeBase = typeof(AutoForestryDesignation).Assembly.CodeBase;
-                if (!string.IsNullOrWhiteSpace(codeBase)
-                    && Uri.TryCreate(codeBase, UriKind.Absolute, out Uri uri)
-                    && uri.IsFile)
-                {
-                    TryAddCandidateRoot(rootDirs, uri.LocalPath);
-                }
-            }
-            catch
-            {
-            }
-
-            try { TryAddCandidateRoot(rootDirs, AppDomain.CurrentDomain.BaseDirectory); } catch { }
-            try { TryAddCandidateRoot(rootDirs, Directory.GetCurrentDirectory()); } catch { }
-
-            foreach (string root in rootDirs)
-            {
-                DirectoryInfo? dir;
-                try
-                {
-                    dir = new DirectoryInfo(root);
-                }
-                catch
-                {
-                    continue;
-                }
-
-                for (int i = 0; i < 8 && dir != null; i++)
-                {
-                    string candidateSettings;
-                    string candidateManifest;
-                    try
-                    {
-                        candidateSettings = Path.Combine(dir.FullName, SETTINGS_FILE_NAME);
-                        candidateManifest = Path.Combine(dir.FullName, "manifest.json");
-                    }
-                    catch
-                    {
-                        dir = dir.Parent;
-                        continue;
-                    }
-
-                    if (File.Exists(candidateSettings) && File.Exists(candidateManifest))
-                    {
-                        return candidateSettings;
-                    }
-
-                    if (i == 0 && File.Exists(candidateSettings))
-                    {
-                        return candidateSettings;
-                    }
-
-                    dir = dir.Parent;
-                }
-            }
-
-            return null;
-        }
-
-        private static void TryAddCandidateRoot(List<string> roots, string? path)
-        {
-            if (string.IsNullOrWhiteSpace(path))
-            {
-                return;
-            }
-
-            string fullPath;
-            try
-            {
-                fullPath = Path.GetFullPath(path);
-            }
-            catch
-            {
-                return;
-            }
-
-            string? directory;
-            try
-            {
-                directory = Directory.Exists(fullPath) ? fullPath : Path.GetDirectoryName(fullPath);
-            }
-            catch
-            {
-                return;
-            }
-
-            if (!string.IsNullOrWhiteSpace(directory) && !roots.Contains(directory))
-            {
-                roots.Add(directory);
-            }
+            string path = Path.Combine(s_modRootDirectoryPath, SETTINGS_FILE_NAME);
+            return File.Exists(path) ? path : null;
         }
 
         private static string? ParseSettingsJson(string json)
@@ -371,17 +279,7 @@ namespace AutoForestryDesignations
             return sb.ToString();
         }
 
-        internal static string? SavedSettingsPath
-        {
-            get
-            {
-                if (!string.IsNullOrWhiteSpace(s_loadedSettingsPath))
-                    return s_loadedSettingsPath;
-                if (!string.IsNullOrWhiteSpace(s_modRootDirectoryPath))
-                    return Path.Combine(s_modRootDirectoryPath, SETTINGS_FILE_NAME);
-                return null;
-            }
-        }
+        internal static string? SavedSettingsPath => s_savedSettingsPath;
 
         internal static bool TrySaveSettings(out string savedPath)
         {
@@ -389,15 +287,14 @@ namespace AutoForestryDesignations
             if (target == null || target.Trim().Length == 0)
             {
                 savedPath = string.Empty;
-                s_log.Warning($"Cannot save {SETTINGS_FILE_NAME}: mod root path is unknown.");
+                s_log.Warning($"Cannot save {SETTINGS_FILE_NAME}: settings path is unavailable.");
                 return false;
             }
             string targetPath = target;
 
             try
             {
-                File.WriteAllText(targetPath, BuildSettingsJson());
-                s_loadedSettingsPath = targetPath;
+                ModSettingsFile.Write(targetPath, BuildSettingsJson());
                 savedPath = targetPath;
                 return true;
             }

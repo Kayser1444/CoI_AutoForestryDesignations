@@ -85,7 +85,7 @@ Enable the default-on **Forestry vehicle optimizations** toggle in the world-lev
 
 ![image.png](/content-images/a32e5c6de86060d96a4862834955f583b5112a07140070e871374e8f0ccabf97/image.png)*Pooled trucks balanced across the tower's active Tree Harvesters.*
 
-Enable **Truck pooling** to manage trucks at the tower level. Trucks assigned to the Forestry Tower are pooled and automatically distributed to active Tree Harvesters based on capacity and physical footprint. KPIE Foragers and Miners keep their specialist tower jobs and are excluded from cargo truck pools. Pausing, unpausing, or changing the harvester setup dynamically rebalances allocations.
+Enable **Truck pooling** to manage trucks at the tower level. Trucks assigned to the Forestry Tower are pooled and automatically distributed to active Tree Harvesters based on capacity and physical footprint. With KPIE 0.10.4 or newer, Foragers, Miners, Fishermen, and Fishing Boats are excluded from the cargo truck pool. Haulers and Cart Haulers can still join the pool. Pausing, unpausing, or changing the harvester setup dynamically rebalances allocations.
 
 ### ⚙️ Additional settings
 
@@ -103,7 +103,7 @@ Settings are grouped in the same order as the Mod Settings tab:
 - **Truck pooling** — Virtually pool and balance assigned trucks across the tower's active Tree Harvesters.
 - **Target yield** — Set sustainable wood production per in-game month; ∞ means no target.
 
-Use **Save as config** in the settings footer to make these values the defaults for all new games.
+Use **Save as config** in the settings footer to make these values the defaults for all new games. AFD keeps these defaults in the game's ModConfigs folder so mod updates preserve them.
 
 #### Tower panels defaults
 
