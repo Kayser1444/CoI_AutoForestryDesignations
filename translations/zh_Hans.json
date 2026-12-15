@@ -29,7 +29,7 @@
   ],
   [
     "AutoForestryDesignations.CreateDesignationsBtnTip",
-    "扫描林业塔区域并放置林业规划。"
+    "在林业塔管理区域内创建林业规划。按住 Shift 点击可仅在本次扫描中替换已有的地形规划。其他筛选条件仍然生效。"
   ],
   [
     "AutoForestryDesignations.ClearDesignationsBtnTip",
@@ -61,15 +61,7 @@
   ],
   [
     "AutoForestryDesignations.OnlyReachableTilesTip",
-    "启用后，跳过车辆无法从林业塔区域通过寻路到达的规划地块。"
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsLabel",
-    "覆盖地形指示"
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsTip",
-    "允许林业指示替换现有的地形指示，包括采矿、倾倒或整平指示。默认关闭。"
+    "检查所有已加载的植树机和伐木机型号能否从林业塔到达每个可种植位置，包括尚未研究的型号。"
   ],
   [
     "AutoForestryDesignations.AvoidFlatTilesLabel",
@@ -86,18 +78,6 @@
   [
     "AutoForestryDesignations.TargetYieldTip",
     "每个游戏月的可持续木材产量目标。0 = 无目标（∞）。"
-  ],
-  [
-    "AutoForestryDesignations.TargetYieldLegacyTipFmt",
-    "已保留旧版最大指定数量限制：{0}。"
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesLabel",
-    "最大规划数量"
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesTip",
-    "每次运行最多放置的规划地块数量。0 = 无限制（∞）。"
   ],
   [
     "AutoForestryDesignations.TruckPoolingLabel",
@@ -208,36 +188,48 @@
     "悬停可高亮此阶段的树木。\n点击可将其标记或取消标记为采伐。"
   ],
   [
+    "AutoForestryDesignations.PlayerPreferences",
+    "玩家偏好设置"
+  ],
+  [
+    "AutoForestryDesignations.WorldSettings",
+    "世界设置"
+  ],
+  [
+    "AutoForestryDesignations.NewWorldDefaults",
+    "新世界默认设置"
+  ],
+  [
+    "AutoForestryDesignations.ResetValue",
+    "重置为"
+  ],
+  [
+    "AutoForestryDesignations.InheritWorld",
+    "使用世界设置"
+  ],
+  [
+    "AutoForestryDesignations.ResetPage",
+    "重置此选项卡"
+  ],
+  [
+    "AutoForestryDesignations.ConfirmReset",
+    "确认重置"
+  ],
+  [
+    "AutoForestryDesignations.CancelReset",
+    "取消"
+  ],
+  [
+    "AutoForestryDesignations.SaveDefaults",
+    "保存为新世界默认设置"
+  ],
+  [
+    "AutoForestryDesignations.DefaultsSaved",
+    "已保存新世界默认设置。"
+  ],
+  [
     "AutoForestryDesignations.SettingsModName",
     "自动林业规划"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabDefaults",
-    "默认值"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabGameSettings",
-    "游戏设置"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingForestryTowerDefaults",
-    "塔设置默认值"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingDesignationDefaults",
-    "指定行为"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingScanPerformance",
-    "扫描性能"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingPanelDefaults",
-    "塔板默认设置"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingOptimizations",
-    "优化"
   ],
   [
     "AutoForestryDesignations.SettingsAvoidTilesWithTreesLabel",
@@ -256,20 +248,12 @@
     "创建指定后，自动标记符合塔的采伐阈值的树木进行采伐。"
   ],
   [
-    "AutoForestryDesignations.SettingsBatchSizeLabel",
-    "批量大小"
-  ],
-  [
-    "AutoForestryDesignations.SettingsBatchSizeTip",
-    "每帧放置的规划数量。较低 = 响应更流畅；较高 = 扫描更快。限制在 1-200。"
-  ],
-  [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedLabel",
     "林业规划面板折叠"
   ],
   [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedTip",
-    "打开林业塔检查器时，林业规划面板的默认折叠状态。"
+    "在所有世界中折叠所有林业塔的林业规划面板。"
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedLabel",
@@ -277,35 +261,7 @@
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedTip",
-    "打开林业塔检查器时，林业信息面板的默认折叠状态。"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobal",
-    "保存到文件"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobalTooltip",
-    "将当前内存中的默认值保存到模组文件夹内的 AFDsettings.json。"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSavedToFile",
-    "已保存到 AFDsettings.json"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveFailed",
-    "保存失败，请检查日志"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaults",
-    "重置为默认值"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaultsTooltip",
-    "将所有规划和面板默认值重置为内置值。（不会自动保存到文件。）"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoredDefaults",
-    "已恢复默认值"
+    "在所有世界中折叠所有林业塔的林业信息面板。"
   ],
   [
     "AutoForestryDesignations.NewlyPlantedTip",

@@ -37,7 +37,7 @@ namespace AutoForestryDesignations
 
         public static LocStr CreateDesignationsBtnTip = Loc.Str(
             "AutoForestryDesignations.CreateDesignationsBtnTip",
-            "Scan the tower area and place forestry designations.",
+            "Create forestry designations in the tower area. Hold Shift while clicking to replace existing terrain designations for this scan only. All other filters still apply.",
             "Tooltip on the Create designations button.");
 
         public static LocStr ClearDesignationsBtnTip = Loc.Str(
@@ -79,18 +79,8 @@ namespace AutoForestryDesignations
 
         public static LocStr OnlyReachableTilesTip = Loc.Str(
             "AutoForestryDesignations.OnlyReachableTilesTip",
-            "When enabled, skip designation tiles that are not reachable by vehicle pathability from the tower area.",
+            "Check that every plantable position can be reached from the tower by all loaded tree planters and harvesters, including unresearched models.",
             "Tooltip for the Reachable Tiles Only toggle setting.");
-
-        public static LocStr OverrideTerrainDesignationsLabel = Loc.Str(
-            "AutoForestryDesignations.OverrideTerrainDesignationsLabel",
-            "Override terrain designations",
-            "Label for the Override Terrain Designations toggle setting.");
-
-        public static LocStr OverrideTerrainDesignationsTip = Loc.Str(
-            "AutoForestryDesignations.OverrideTerrainDesignationsTip",
-            "Allow forestry designations to replace existing terrain designations, including mining, dumping, or leveling. Default: off.",
-            "Tooltip for the Override Terrain Designations toggle setting.");
 
         public static LocStr AvoidFlatTilesLabel = Loc.Str(
             "AutoForestryDesignations.AvoidFlatTilesLabel",
@@ -111,21 +101,6 @@ namespace AutoForestryDesignations
             "AutoForestryDesignations.TargetYieldTip",
             "Target sustainable wood production per in-game month. ∞ = no target (stored as 0).",
             "Tooltip for the Target yield step setting. Zero is displayed as infinity.");
-
-        public static LocStr TargetYieldLegacyTipFmt = Loc.Str(
-            "AutoForestryDesignations.TargetYieldLegacyTipFmt",
-            "Legacy maximum designations retained: {0}.",
-            "Additional Target yield tooltip line shown when a migrated legacy Max tiles limit is still active. {0} = tile count.");
-
-        public static LocStr MaxTilesLabel = Loc.Str(
-            "AutoForestryDesignations.MaxTilesLabel",
-            "Maximum number of designations",
-            "Label for the Max Tiles step setting.");
-
-        public static LocStr MaxTilesTip = Loc.Str(
-            "AutoForestryDesignations.MaxTilesTip",
-            "Maximum number of designation tiles to place per run. 0 = no limit (\u221e).",
-            "Tooltip for the Max Tiles step setting.");
 
         public static LocStr TruckPoolingLabel = Loc.Str(
             "AutoForestryDesignations.TruckPoolingLabel",
@@ -267,45 +242,31 @@ namespace AutoForestryDesignations
             "Interaction hint appended to growth bar segment tooltips.");
 
         // --- Settings window ---
+        public static readonly LocStr PlayerPreferences = Loc.Str(
+            "AutoForestryDesignations.PlayerPreferences", "Player preferences", "Forestry settings control.");
+        public static readonly LocStr WorldSettings = Loc.Str(
+            "AutoForestryDesignations.WorldSettings", "World settings", "Forestry settings control.");
+        public static readonly LocStr NewWorldDefaults = Loc.Str(
+            "AutoForestryDesignations.NewWorldDefaults", "New world defaults", "Forestry settings control.");
+        public static readonly LocStr ResetValue = Loc.Str(
+            "AutoForestryDesignations.ResetValue", "Reset to", "Forestry settings control.");
+        public static readonly LocStr InheritWorld = Loc.Str(
+            "AutoForestryDesignations.InheritWorld", "Use world setting", "Forestry settings control.");
+        public static readonly LocStr ResetPage = Loc.Str(
+            "AutoForestryDesignations.ResetPage", "Reset this tab", "Forestry settings control.");
+        public static readonly LocStr ConfirmReset = Loc.Str(
+            "AutoForestryDesignations.ConfirmReset", "Confirm reset", "Forestry settings control.");
+        public static readonly LocStr CancelReset = Loc.Str(
+            "AutoForestryDesignations.CancelReset", "Cancel", "Forestry settings control.");
+        public static readonly LocStr SaveDefaults = Loc.Str(
+            "AutoForestryDesignations.SaveDefaults", "Save as new world defaults", "Forestry settings control.");
+        public static readonly LocStr DefaultsSaved = Loc.Str(
+            "AutoForestryDesignations.DefaultsSaved", "New world defaults saved.", "Forestry settings control.");
+
         public static LocStr SettingsModName = Loc.Str(
             "AutoForestryDesignations.SettingsModName",
             "Auto Forestry Designations",
             "Mod name shown in the shared mod settings window.");
-
-        public static LocStr SettingsTabDefaults = Loc.Str(
-            "AutoForestryDesignations.SettingsTabDefaults",
-            "Defaults",
-            "Title of the Defaults tab in the AFD mod settings window.");
-
-        public static LocStr SettingsTabGameSettings = Loc.Str(
-            "AutoForestryDesignations.SettingsTabGameSettings",
-            "Game settings",
-            "Title of the Game settings tab in the AFD mod settings window.");
-
-        public static LocStr SettingsHeadingForestryTowerDefaults = Loc.Str(
-            "AutoForestryDesignations.SettingsHeadingForestryTowerDefaults",
-            "Tower settings defaults",
-            "Section heading for forestry tower default settings.");
-
-        public static LocStr SettingsHeadingDesignationDefaults = Loc.Str(
-            "AutoForestryDesignations.SettingsHeadingDesignationDefaults",
-            "Designation behaviors",
-            "Section heading for game-level designation settings (terrain overrides, harvest, avoid-trees).");
-
-        public static LocStr SettingsHeadingScanPerformance = Loc.Str(
-            "AutoForestryDesignations.SettingsHeadingScanPerformance",
-            "Scan performance",
-            "Section heading for scan performance settings.");
-
-        public static LocStr SettingsHeadingPanelDefaults = Loc.Str(
-            "AutoForestryDesignations.SettingsHeadingPanelDefaults",
-            "Tower panels defaults",
-            "Section heading for panel collapsed-state defaults.");
-
-        public static LocStr SettingsHeadingOptimizations = Loc.Str(
-            "AutoForestryDesignations.SettingsHeadingOptimizations",
-            "Optimizations",
-            "Section heading for optional optimization settings.");
 
         public static LocStr SettingsAvoidTilesWithTreesLabel = Loc.Str(
             "AutoForestryDesignations.SettingsAvoidTilesWithTreesLabel",
@@ -327,16 +288,6 @@ namespace AutoForestryDesignations
             "After creating designations, automatically mark trees that meet the tower's harvest threshold for harvesting.",
             "Tooltip for the Mark Harvest Ready toggle in the settings tab.");
 
-        public static LocStr SettingsBatchSizeLabel = Loc.Str(
-            "AutoForestryDesignations.SettingsBatchSizeLabel",
-            "Batch size",
-            "Label for the Batch Size step control in the settings tab.");
-
-        public static LocStr SettingsBatchSizeTip = Loc.Str(
-            "AutoForestryDesignations.SettingsBatchSizeTip",
-            "Number of designations placed per frame. Lower = more responsive; higher = faster scans. Clamped 1\u2013200.",
-            "Tooltip for the Batch Size step control in the settings tab.");
-
         public static LocStr SettingsForestryPanelCollapsedLabel = Loc.Str(
             "AutoForestryDesignations.SettingsForestryPanelCollapsedLabel",
             "Forestry panel collapsed",
@@ -344,7 +295,7 @@ namespace AutoForestryDesignations
 
         public static LocStr SettingsForestryPanelCollapsedTip = Loc.Str(
             "AutoForestryDesignations.SettingsForestryPanelCollapsedTip",
-            "Default collapsed state for the Forestry designations panel when a tower inspector is opened.",
+            "Collapse the forestry designations panel across all towers and worlds.",
             "Tooltip for the Forestry panel collapsed toggle.");
 
         public static LocStr SettingsInfoPanelCollapsedLabel = Loc.Str(
@@ -354,43 +305,8 @@ namespace AutoForestryDesignations
 
         public static LocStr SettingsInfoPanelCollapsedTip = Loc.Str(
             "AutoForestryDesignations.SettingsInfoPanelCollapsedTip",
-            "Default collapsed state for the Forestry information panel when a tower inspector is opened.",
+            "Collapse the forestry information panel across all towers and worlds.",
             "Tooltip for the Forestry info panel collapsed toggle.");
-
-        public static LocStr SettingsSaveAsGlobal = Loc.Str(
-            "AutoForestryDesignations.SettingsSaveAsGlobal",
-            "Save as config",
-            "Button label to save AFD settings as config default.");
-
-        public static LocStr SettingsSaveAsGlobalTooltip = Loc.Str(
-            "AutoForestryDesignations.SettingsSaveAsGlobalTooltip",
-            "Save these settings to AFDsettings.json. They will be used as the defaults for all new games.",
-            "Tooltip for the Save as config button in the AFD settings tab.");
-
-        public static LocStr SettingsSavedToFile = Loc.Str(
-            "AutoForestryDesignations.SettingsSavedToFile",
-            "Saved to AFDsettings.json.",
-            "Status message shown after settings are successfully saved.");
-
-        public static LocStr SettingsSaveFailed = Loc.Str(
-            "AutoForestryDesignations.SettingsSaveFailed",
-            "Save failed \u2014 check the log",
-            "Status message shown when settings save fails.");
-
-        public static LocStr SettingsRestoreDefaults = Loc.Str(
-            "AutoForestryDesignations.SettingsRestoreDefaults",
-            "Reset to defaults",
-            "Button label to reset AFD settings to built-in defaults.");
-
-        public static LocStr SettingsRestoreDefaultsTooltip = Loc.Str(
-            "AutoForestryDesignations.SettingsRestoreDefaultsTooltip",
-            "Reset all designation and panel defaults to their built-in values. (Does not automatically save them as config.)",
-            "Tooltip for the Reset to defaults button in the AFD settings tab.");
-
-        public static LocStr SettingsRestoredDefaults = Loc.Str(
-            "AutoForestryDesignations.SettingsRestoredDefaults",
-            "Defaults restored",
-            "Status message shown after defaults have been reset.");
 
         public static LocStr NewlyPlantedTip = Loc.Str(
             "AutoForestryDesignations.NewlyPlantedTip",

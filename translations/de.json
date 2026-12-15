@@ -29,7 +29,7 @@
   ],
   [
     "AutoForestryDesignations.CreateDesignationsBtnTip",
-    "Scannt den Bereich des Turms und platziert Forstgebiete."
+    "Erstellt Forstgebiete im Bereich des Turms. Halte beim Klicken die Umschalttaste gedrückt, um bestehende Geländemarkierungen nur für diesen Durchlauf zu ersetzen. Alle anderen Filter bleiben aktiv."
   ],
   [
     "AutoForestryDesignations.ClearDesignationsBtnTip",
@@ -61,15 +61,7 @@
   ],
   [
     "AutoForestryDesignations.OnlyReachableTilesTip",
-    "Überspringt Gebietsfelder, die vom Turmbereich aus nicht über Fahrzeugwege erreichbar sind."
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsLabel",
-    "Geländemarkierungen überschreiben"
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsTip",
-    "Ermöglicht es Forstmarkierungen, bestehende Geländemarkierungen einschließlich Abbau, Kippen oder Einebnen zu ersetzen. Standard: aus."
+    "Prüft, ob alle geladenen Baumsetzmaschinen und Holzvollernter jede bepflanzbare Stelle vom Turm aus erreichen können, auch noch nicht erforschte Modelle."
   ],
   [
     "AutoForestryDesignations.AvoidFlatTilesLabel",
@@ -86,18 +78,6 @@
   [
     "AutoForestryDesignations.TargetYieldTip",
     "Nachhaltige Holzproduktion pro Spielmonat. 0 = kein Ziel (∞)."
-  ],
-  [
-    "AutoForestryDesignations.TargetYieldLegacyTipFmt",
-    "Alte maximale Gebietsbegrenzung beibehalten: {0}."
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesLabel",
-    "Maximale Anzahl von Gebieten"
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesTip",
-    "Maximale Anzahl von Gebietsfeldern pro Lauf. 0 = keine Begrenzung (∞)."
   ],
   [
     "AutoForestryDesignations.TruckPoolingLabel",
@@ -208,36 +188,48 @@
     "Darüberfahren, um Bäume in diesem Stadium hervorzuheben.\nKlicken, um sie zur Ernte zu markieren oder die Markierung zu entfernen."
   ],
   [
+    "AutoForestryDesignations.PlayerPreferences",
+    "Spielereinstellungen"
+  ],
+  [
+    "AutoForestryDesignations.WorldSettings",
+    "Welteinstellungen"
+  ],
+  [
+    "AutoForestryDesignations.NewWorldDefaults",
+    "Standardwerte für neue Welten"
+  ],
+  [
+    "AutoForestryDesignations.ResetValue",
+    "Zurücksetzen auf"
+  ],
+  [
+    "AutoForestryDesignations.InheritWorld",
+    "Welteinstellung verwenden"
+  ],
+  [
+    "AutoForestryDesignations.ResetPage",
+    "Diesen Reiter zurücksetzen"
+  ],
+  [
+    "AutoForestryDesignations.ConfirmReset",
+    "Zurücksetzen bestätigen"
+  ],
+  [
+    "AutoForestryDesignations.CancelReset",
+    "Abbrechen"
+  ],
+  [
+    "AutoForestryDesignations.SaveDefaults",
+    "Als Standard für neue Welten speichern"
+  ],
+  [
+    "AutoForestryDesignations.DefaultsSaved",
+    "Standardwerte für neue Welten gespeichert."
+  ],
+  [
     "AutoForestryDesignations.SettingsModName",
     "Automatische Forstmarkierungen"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabDefaults",
-    "Standardwerte"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabGameSettings",
-    "Spieleinstellungen"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingForestryTowerDefaults",
-    "Standardeinstellungen für den Turm"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingDesignationDefaults",
-    "Benennungsverhalten"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingScanPerformance",
-    "Scanleistung"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingPanelDefaults",
-    "Standardwerte für Turmpaneele"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingOptimizations",
-    "Optimierungen"
   ],
   [
     "AutoForestryDesignations.SettingsAvoidTilesWithTreesLabel",
@@ -256,20 +248,12 @@
     "Markieren Sie nach dem Erstellen von Bezeichnungen automatisch Bäume, die die Ernteschwelle des Turms für die Ernte erreichen."
   ],
   [
-    "AutoForestryDesignations.SettingsBatchSizeLabel",
-    "Stapelgröße"
-  ],
-  [
-    "AutoForestryDesignations.SettingsBatchSizeTip",
-    "Anzahl der Markierungen pro Frame. Niedriger = reaktionsschneller; höher = schnellere Scans. Begrenzt auf 1-200."
-  ],
-  [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedLabel",
     "Forstpanel eingeklappt"
   ],
   [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedTip",
-    "Standard-Einklappzustand des Forstmarkierungs-Panels beim Öffnen eines Turminspektors."
+    "Klappt den Bereich „Forstgebiete“ für alle Türme in allen Welten ein."
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedLabel",
@@ -277,35 +261,7 @@
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedTip",
-    "Standard-Einklappzustand des Forstinfo-Panels beim Öffnen eines Turminspektors."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobal",
-    "Als Konfig speichern"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobalTooltip",
-    "Speichert diese Einstellungen in AFDsettings.json. Sie werden als Standardwerte für alle neuen Spiele verwendet."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSavedToFile",
-    "In AFDsettings.json gespeichert."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveFailed",
-    "Speichern fehlgeschlagen - Log prüfen"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaults",
-    "Standardwerte zurücksetzen"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaultsTooltip",
-    "Setzt alle Markierungs- und Panel-Standardwerte auf die eingebauten Werte zurück. (Speichert sie nicht automatisch als Konfig.)"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoredDefaults",
-    "Standardwerte wiederhergestellt"
+    "Klappt den Bereich „Forstinformationen“ für alle Türme in allen Welten ein."
   ],
   [
     "AutoForestryDesignations.NewlyPlantedTip",

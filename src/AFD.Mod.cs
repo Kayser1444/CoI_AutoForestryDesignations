@@ -99,10 +99,6 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
     public static bool AvoidTilesWithTrees { get; private set; } = false;
     public static void SetAvoidTilesWithTrees(bool value) => AvoidTilesWithTrees = value;
 
-    /// <summary>Allow forestry designations to replace existing terrain designations. Default: false.</summary>
-    public static bool OverrideTerrainDesignations { get; private set; } = false;
-    public static void SetOverrideTerrainDesignations(bool value) => OverrideTerrainDesignations = value;
-
     /// <summary>Skip flat 4x4 designation tiles. Default: false.</summary>
     public static bool AvoidFlatTiles { get; private set; } = false;
     public static void SetAvoidFlatTiles(bool value) => AvoidFlatTiles = value;
@@ -111,38 +107,9 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
     public static bool OnlyReachableTiles { get; private set; } = true;
     public static void SetOnlyReachableTiles(bool value) => OnlyReachableTiles = value;
 
-    /// <summary>
-    /// Reachability target square size (n*n) used when matching candidate designation tiles
-    /// to visited pathable tiles. Hidden tuning parameter; configurable via settings/console.
-    /// </summary>
-    public static int PathabilityTargetSize { get; private set; } = 3;
-    public static void SetPathabilityTargetSize(int value) => PathabilityTargetSize = Math.Max(1, Math.Min(9, value));
-
     /// <summary>Sustainable wood target per in-game month. 0 = no target.</summary>
     public static int TargetYield { get; private set; } = 0;
-    public static void SetTargetYield(int value)
-    {
-        TargetYield = Math.Max(0, value);
-        // Setting the new control, including infinity/no target, adopts the new
-        // policy and removes the hidden legacy cap from the global defaults.
-        MaxTiles = 0;
-    }
-
-    /// <summary>Legacy maximum designation tiles per run retained for old settings. 0 = no limit.</summary>
-    public static int MaxTiles { get; private set; } = 0;
-    public static void SetMaxTiles(int value)
-    {
-        MaxTiles = Math.Max(0, value);
-        // Keep the old console/config command meaningful if it is still used.
-        TargetYield = 0;
-    }
-
-    internal static void LoadTargetYield(int value, bool preserveLegacyMaxTiles)
-    {
-        TargetYield = Math.Max(0, value);
-        if (!preserveLegacyMaxTiles)
-            MaxTiles = 0;
-    }
+    public static void SetTargetYield(int value) => TargetYield = Math.Max(0, value);
 
     /// <summary>After placing designations, mark harvest-ready trees in the area for harvest.</summary>
     public static bool MarkHarvestReadyForHarvest { get; private set; } = false;
@@ -177,24 +144,6 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
             : "Forestry vehicle optimizations disabled.");
     }
 
-    /// <summary>Resets all global defaults to their built-in values.</summary>
-    public static void ResetGlobalDefaults()
-    {
-        SetOnlyFertileTiles(true);
-        SetAvoidTilesWithTrees(false);
-        SetOverrideTerrainDesignations(false);
-        SetAvoidFlatTiles(false);
-        SetOnlyReachableTiles(true);
-        SetMaxTiles(0);
-        SetTargetYield(0);
-        SetMarkHarvestReadyForHarvest(false);
-        SetForestryDesignationsPanelCollapsed(false);
-        SetForestryInformationPanelCollapsed(false);
-        SetTruckPoolingEnabled(true);
-        SetForestryVehicleOptimizations(true);
-        AutoForestryDesignation.SetBatchSize(30);
-    }
-
     public void Initialize(DependencyResolver resolver, bool gameWasLoaded)
     {
         try
@@ -222,8 +171,7 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
             DepotCache.Start(entitiesManager, m_gameLoopEvents);
             m_entitiesManager.EntityRemoved.AddNonSaveable(this, onEntityRemoved);
 
-            AutoForestryDesignation.SetModPaths(
-                Manifest.RootDirectoryPath, resolver.Resolve<IFileSystemHelper>().GameDataRootDirPath, Manifest.Id);
+            AutoForestryDesignation.InitializeReachability(protosDb, resolver.Resolve<IVehicleSurfaceProvider>());
             AutoForestryDesignation.Initialize(
                 desigManager,
                 protosDb,
@@ -233,6 +181,9 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
                 m_simLoopEvents,
                 vehiclePathFindingManager,
                 resolver.Resolve<IInputScheduler>());
+            m_towerSettingsStateStore = ModStateJsonStores.CreateDefault(JsonConfig, AutoForestryDesignation.TowerSettingsConfigKey);
+            AutoForestryDesignation.LoadTowerSettingsFromJsonStore(m_towerSettingsStateStore, JsonConfig,
+                resolver.Resolve<IFileSystemHelper>().GameDataRootDirPath, gameWasLoaded);
             AutoForestryDesignation.InitializeVehicleOptimizations(
                 resolver.Resolve<ITreesManager>(),
                 resolver.Resolve<TreeHarvestingJob.Factory>(),
@@ -242,8 +193,6 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
                 resolver.Resolve<UnreachableTerrainDesignationsManager>(),
                 resolver.Resolve<IVehiclesManager>());
             m_simLoopEvents.UpdateStart.AddNonSaveable(this, AutoForestryDesignation.VehicleOptimizationsUpdateStart);
-            m_towerSettingsStateStore = ModStateJsonStores.CreateDefault(JsonConfig, AutoForestryDesignation.TowerSettingsConfigKey);
-            AutoForestryDesignation.LoadTowerSettingsFromJsonStore(m_towerSettingsStateStore);
             TowerTruckAssignments.ReconcileAndPurgeStaleEntries(entitiesManager);
 
             m_preAllocationsStateStore = ModStateJsonStores.CreateDefault(JsonConfig, "afdPendingVehicleAllocations");
@@ -334,6 +283,7 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
     {
         if (entity is ForestryTower tower)
         {
+            AutoForestryDesignation.ForgetTower(tower.Id);
             TowerTruckAssignments.OnTowerDestroyed(tower.Id);
             PendingVehicleAllocations.OnTowerDestroyed(tower.Id);
         }
@@ -407,7 +357,7 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
                 resolver.Resolve<UiRoot>(),
                 resolver.Resolve<IRootEscapeManager>());
 
-            ModSettings.RegisterTab(AfdModSettingsTab.BuildDefaultsTab());
+            AfdModSettingsTab.Register();
         }
         catch (Exception ex)
         {

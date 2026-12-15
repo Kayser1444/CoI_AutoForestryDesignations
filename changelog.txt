@@ -1,3 +1,12 @@
+v0.5.2 | 2026-12-15
+
+* Manage player preferences, current world settings and new world defaults in separate tabs, with resets for individual settings or an entire tab
+* Forestry towers follow world settings until you override them. Use the reset arrow to make a tower follow the world again
+* Panel preferences and new world defaults now survive mod updates. AFD imports supported settings from the old settings file and removes it on a later launch after checking that the import succeeded and the file is unchanged
+* Shift-click Create designations to replace existing terrain orders for one scan. A normal click preserves them
+* With **Reachable tiles only**, AFD checks each planting position and tree for every available planter and harvester model, including those still locked by research. It retries failed checks using the game’s wider reach limits
+* Existing designations stay in place. If an older tower used a tile limit, check its monthly target yield before creating new designations
+
 v0.5.1 | 2026-12-08
 
 * Fixed: Forestry truck pools keep KPIE Fishermen and Fishing Boats available for fishing when KPIE 0.10.4 or newer is installed

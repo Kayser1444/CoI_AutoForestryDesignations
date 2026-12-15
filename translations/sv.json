@@ -29,7 +29,7 @@
   ],
   [
     "AutoForestryDesignations.CreateDesignationsBtnTip",
-    "Skanna tornets område och placera skogsbruksanvisningar."
+    "Skapa skogsbruksanvisningar i tornets område. Håll ned Skift när du klickar för att ersätta befintliga terränganvisningar vid just den här sökningen. Övriga filter gäller fortfarande."
   ],
   [
     "AutoForestryDesignations.ClearDesignationsBtnTip",
@@ -61,15 +61,7 @@
   ],
   [
     "AutoForestryDesignations.OnlyReachableTilesTip",
-    "Hoppa över anvisningsrutor som inte kan nås via fordonsvägar från tornets område."
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsLabel",
-    "Åsidosätt terränganvisningar"
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsTip",
-    "Tillåt skogsanvisningar att ersätta befintliga terränganvisningar, inklusive grävning, tippning eller utjämning. Av som standard."
+    "Kontrollera att alla inlästa modeller av trädplanterare och skördare kan nå varje planterbar ruta från tornet, även modeller som ännu inte har forskats fram."
   ],
   [
     "AutoForestryDesignations.AvoidFlatTilesLabel",
@@ -86,18 +78,6 @@
   [
     "AutoForestryDesignations.TargetYieldTip",
     "Mål för hållbar träproduktion per spelmånad. 0 = inget mål (∞)."
-  ],
-  [
-    "AutoForestryDesignations.TargetYieldLegacyTipFmt",
-    "Äldre maxgräns för tilldelningar sparad: {0}."
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesLabel",
-    "Maximalt antal anvisningar"
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesTip",
-    "Maximalt antal anvisningsrutor att placera per körning. 0 = ingen gräns (∞)."
   ],
   [
     "AutoForestryDesignations.TruckPoolingLabel",
@@ -208,36 +188,48 @@
     "Hovra för att markera träd i det här stadiet.\nKlicka för att markera eller avmarkera dem för avverkning."
   ],
   [
+    "AutoForestryDesignations.PlayerPreferences",
+    "Spelarinställningar"
+  ],
+  [
+    "AutoForestryDesignations.WorldSettings",
+    "Världsinställningar"
+  ],
+  [
+    "AutoForestryDesignations.NewWorldDefaults",
+    "Standardvärden för nya världar"
+  ],
+  [
+    "AutoForestryDesignations.ResetValue",
+    "Återställ till"
+  ],
+  [
+    "AutoForestryDesignations.InheritWorld",
+    "Använd världens inställning"
+  ],
+  [
+    "AutoForestryDesignations.ResetPage",
+    "Återställ fliken"
+  ],
+  [
+    "AutoForestryDesignations.ConfirmReset",
+    "Bekräfta återställning"
+  ],
+  [
+    "AutoForestryDesignations.CancelReset",
+    "Avbryt"
+  ],
+  [
+    "AutoForestryDesignations.SaveDefaults",
+    "Spara som standard för nya världar"
+  ],
+  [
+    "AutoForestryDesignations.DefaultsSaved",
+    "Standardvärden för nya världar har sparats."
+  ],
+  [
     "AutoForestryDesignations.SettingsModName",
     "Automatiska skogsbruksmarkeringar"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabDefaults",
-    "Standardvärden"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabGameSettings",
-    "Spelinställningar"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingForestryTowerDefaults",
-    "Standardinställningar för tornet"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingDesignationDefaults",
-    "Beteckningsbeteenden"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingScanPerformance",
-    "Skanningsprestanda"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingPanelDefaults",
-    "Standardinställningar för tornpaneler"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingOptimizations",
-    "Optimeringar"
   ],
   [
     "AutoForestryDesignations.SettingsAvoidTilesWithTreesLabel",
@@ -256,20 +248,12 @@
     "Efter att ha skapat beteckningar, markera automatiskt träd som uppfyller tornets skördströskel för skörd."
   ],
   [
-    "AutoForestryDesignations.SettingsBatchSizeLabel",
-    "Satsstorlek"
-  ],
-  [
-    "AutoForestryDesignations.SettingsBatchSizeTip",
-    "Antal markeringar som placeras per bildruta. Lägre = bättre respons; högre = snabbare skanning. Begränsat till 1-200."
-  ],
-  [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedLabel",
     "Skogsbrukspanel infälld"
   ],
   [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedTip",
-    "Standardläge för skogsbruksmarkeringspanelen när ett tornfönster öppnas."
+    "Fäll ihop panelen Skogsbruksanvisningar för alla torn i alla världar."
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedLabel",
@@ -277,35 +261,7 @@
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedTip",
-    "Standardläge för skogsbruksinformationspanelen när ett tornfönster öppnas."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobal",
-    "Spara som konfig"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobalTooltip",
-    "Spara dessa inställningar till AFDsettings.json. De används som standardvärden för alla nya spel."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSavedToFile",
-    "Sparat till AFDsettings.json."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveFailed",
-    "Sparning misslyckades - kontrollera loggen"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaults",
-    "Återställ standardvärden"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaultsTooltip",
-    "Återställ alla markerings- och panelstandarder till sina inbyggda värden. (Sparar dem inte automatiskt som konfig.)"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoredDefaults",
-    "Standardvärden återställda"
+    "Fäll ihop panelen Skogsbruksinformation för alla torn i alla världar."
   ],
   [
     "AutoForestryDesignations.NewlyPlantedTip",

@@ -56,7 +56,7 @@ namespace AutoForestryDesignations
             new RelTile2i(0, -1)
         };
 
-        private static IEnumerator CreateDesignationsCoroutine(IAreaManagingTower tower)
+        private static IEnumerator CreateDesignationsCoroutine(IAreaManagingTower tower, bool overrideTerrainDesignations)
         {
             if (s_desigManager == null || s_forestryProto == null) yield break;
 
@@ -65,15 +65,13 @@ namespace AutoForestryDesignations
 
             var terrMgr = s_desigManager.TerrainManager;
             var treesManager = s_desigManager.TreesManager;
-            var towerSettings = GetOrCreateTowerSettings(tower);
             ForestryTower? forestryTower = tower as ForestryTower;
-            bool onlyFertile = towerSettings.OnlyFertileTiles;
-            bool avoidWithTrees = towerSettings.AvoidTilesWithTrees;
-            bool avoidFlatTiles = towerSettings.AvoidFlatTiles;
-            bool onlyReachableTiles = towerSettings.OnlyReachableTiles;
-            int targetYield = towerSettings.TargetYield;
-            int legacyMaxTiles = targetYield > 0 ? 0 : towerSettings.MaxTiles;
-            bool markHarvestReady = towerSettings.MarkHarvestReadyForHarvest;
+            bool onlyFertile = (bool)TowerValue(tower, AfdSetting.OnlyFertileTiles);
+            bool avoidWithTrees = (bool)TowerValue(tower, AfdSetting.AvoidTilesWithTrees);
+            bool avoidFlatTiles = (bool)TowerValue(tower, AfdSetting.AvoidFlatTiles);
+            bool onlyReachableTiles = (bool)TowerValue(tower, AfdSetting.OnlyReachableTiles);
+            int targetYield = (int)TowerValue(tower, AfdSetting.TargetYield);
+            bool markHarvestReady = (bool)TowerValue(tower, AfdSetting.MarkHarvestReadyForHarvest);
 
             var bbMin = TerrainDesignation.GetOrigin(area.BoundingBoxMin);
             var bbMax = TerrainDesignation.GetOrigin(area.BoundingBoxMax);
@@ -87,10 +85,7 @@ namespace AutoForestryDesignations
             Tile2i towerPosition = GetTowerPosition(tower, bbMin, bbMax);
             // Avoid-flat is an eligibility filter and does not require candidate
             // collection, driving-distance search, or deferred placement by itself.
-            bool useCandidatePipeline = ShouldUseCandidatePipeline(
-                targetYield,
-                legacyMaxTiles,
-                onlyReachableTiles);
+            bool useCandidatePipeline = targetYield > 0 || onlyReachableTiles;
             List<DesignationCandidate>? candidates = useCandidatePipeline ? new List<DesignationCandidate>() : null;
             var pendingDesignations = new List<DesignationData>();
             Stopwatch candidateScanSlice = Stopwatch.StartNew();
@@ -144,7 +139,7 @@ namespace AutoForestryDesignations
                     }
 
                     var tile = new Tile2i(x, y);
-                    if (!AutoForestryDesignationsMod.OverrideTerrainDesignations && HasTerrainDesignationAt(tile))
+                    if (!overrideTerrainDesignations && HasTerrainDesignationAt(tile))
                     {
                         scanCount++;
                         if (ShouldYieldDesignationScan(candidateScanSlice, scanCount))
@@ -193,7 +188,7 @@ namespace AutoForestryDesignations
                     if (ShouldYieldDesignationScan(candidateScanSlice, scanCount))
                     {
                         yield return null;
-                            candidateScanSlice.Restart();
+                        candidateScanSlice.Restart();
                     }
                 }
             }
@@ -206,32 +201,18 @@ namespace AutoForestryDesignations
                     bbMin,
                     bbMax);
                 candidates.Sort(CompareCandidatesByDistance);
-                bool canEvaluateReachability = s_vehiclePathFindingManager != null && s_standardVehiclePathFindingParams != null;
-                bool filterUnreachableCandidates = onlyReachableTiles && canEvaluateReachability;
                 int filteredOutCount = 0;
-                var placedOrigins = new HashSet<Tile2i>();
-                List<DesignationCandidate>? unreachableCandidates =
-                    (filterUnreachableCandidates && targetYield == 0 && legacyMaxTiles == 0) ? new List<DesignationCandidate>() : null;
-
                 int projectedYield = 0;
                 List<DesignationCandidate>? targetCandidates =
                     targetYield > 0 ? new List<DesignationCandidate>() : null;
-
-                if (onlyReachableTiles && !canEvaluateReachability)
-                    s_log.Warning("Reachable tiles only is enabled, but pathfinding is unavailable; skipping reachability filter for this run.");
 
                 int filteredCandidateCount = 0;
                 Stopwatch filterSlice = Stopwatch.StartNew();
                 foreach (DesignationCandidate candidate in candidates)
                 {
-                    if (legacyMaxTiles > 0 && pendingDesignations.Count >= legacyMaxTiles)
-                        break;
-
-                    if (filterUnreachableCandidates && !candidate.DrivingDistanceToTower.HasValue)
+                    if (onlyReachableTiles && !candidate.DrivingDistanceToTower.HasValue)
                     {
                         filteredOutCount++;
-                        if (unreachableCandidates != null)
-                            unreachableCandidates.Add(candidate);
                         filteredCandidateCount++;
                         if (ShouldYieldCandidatePipeline(
                             filterSlice,
@@ -251,7 +232,6 @@ namespace AutoForestryDesignations
                     else
                     {
                         pendingDesignations.Add(candidate.Data);
-                        placedOrigins.Add(candidate.Origin);
                     }
                     filteredCandidateCount++;
                     if (ShouldYieldCandidatePipeline(
@@ -309,7 +289,6 @@ namespace AutoForestryDesignations
                                     break;
                                 }
                                 pendingDesignations.Add(candidate.Data);
-                                placedOrigins.Add(candidate.Origin);
                                 projectedYield = projection.SustainableWoodPerMonth;
 
                                 if (placementSlice.ElapsedMilliseconds
@@ -342,30 +321,16 @@ namespace AutoForestryDesignations
                     }
                 }
 
-                if (unreachableCandidates != null && unreachableCandidates.Count > 0)
-                {
-                    int filledHoleCount = 0;
-                    foreach (DesignationCandidate candidate in unreachableCandidates)
-                    {
-                        if (!IsInteriorHoleCandidate(candidate.Origin, placedOrigins))
-                            continue;
-
-                        pendingDesignations.Add(candidate.Data);
-                        filledHoleCount++;
-                        placedOrigins.Add(candidate.Origin);
-                    }
-
-                    if (filledHoleCount > 0)
-                        LogDebug(string.Format("Backfilled {0} interior hole designations in unlimited mode", filledHoleCount));
-                }
-
-                if (filterUnreachableCandidates && filteredOutCount > 0)
+                if (onlyReachableTiles && filteredOutCount > 0)
                     LogDebug(string.Format("Skipped {0} unreachable designation candidates", filteredOutCount));
 
                 if (targetYield > 0)
                     LogDebug(string.Format("Target yield planning: target={0} projected={1} newDesignations={2}", targetYield, projectedYield, pendingDesignations.Count));
             }
 
+            // A long scan may span several frames in which the player can place new orders.
+            if (!overrideTerrainDesignations)
+                pendingDesignations.RemoveAll(d => HasTerrainDesignationAt(d.OriginTile));
             designCount = pendingDesignations.Count;
             if (designCount > 0)
                 yield return CommitDesignationsCoroutine(pendingDesignations);
@@ -428,12 +393,6 @@ namespace AutoForestryDesignations
                 ? TARGET_PLANNING_PAUSED_BUDGET_MS
                 : TARGET_PLANNING_PLAY_BUDGET_MS;
 
-        private static bool ShouldUseCandidatePipeline(
-            int targetYield,
-            int legacyMaxTiles,
-            bool onlyReachableTiles)
-            => targetYield > 0 || legacyMaxTiles > 0 || onlyReachableTiles;
-
         private static bool ShouldYieldDesignationScan(
             Stopwatch? planningSlice,
             int scanCount)
@@ -482,144 +441,6 @@ namespace AutoForestryDesignations
             if (drivingComparison != 0)
                 return drivingComparison;
             return a.DistanceSqrToTower.CompareTo(b.DistanceSqrToTower);
-        }
-
-        private static IEnumerator AssignDrivingDistancesCoroutine(
-            List<DesignationCandidate> candidates,
-            Tile2i towerPosition,
-            Tile2i bbMin,
-            Tile2i bbMax)
-        {
-            if (candidates.Count == 0 || s_vehiclePathFindingManager == null || s_standardVehiclePathFindingParams == null)
-                yield break;
-
-            IPathabilityProvider pathabilityProvider = s_vehiclePathFindingManager.PathabilityProvider;
-            VehiclePathFindingParams pfParams = s_standardVehiclePathFindingParams;
-
-            try
-            {
-                pathabilityProvider.UpdateChangedTiles();
-            }
-            catch
-            {
-            }
-
-            if (!TryFindNearestPathableTile(pathabilityProvider, pfParams, towerPosition, out Tile2i start))
-                yield break;
-
-            int targetSize = Math.Max(1, AutoForestryDesignationsMod.PathabilityTargetSize);
-            int lowOffset = (targetSize - 1) / 2;
-            int highOffset = targetSize / 2;
-            var candidateIndexesByTargetTile = new Dictionary<Tile2i, List<int>>();
-            Stopwatch sliceTimer = Stopwatch.StartNew();
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                Tile2i center = candidates[i].Origin.AddXy(2);
-                for (int y = -lowOffset; y <= highOffset; y++)
-                {
-                    for (int x = -lowOffset; x <= highOffset; x++)
-                    {
-                        Tile2i target = center + new RelTile2i(x, y);
-                        if (!candidateIndexesByTargetTile.TryGetValue(target, out List<int>? indexes))
-                        {
-                            indexes = new List<int>();
-                            candidateIndexesByTargetTile[target] = indexes;
-                        }
-                        indexes.Add(i);
-                    }
-                }
-
-                if (sliceTimer.ElapsedMilliseconds
-                    >= GetTargetPlanningSliceBudgetMilliseconds())
-                {
-                    yield return null;
-                    sliceTimer.Restart();
-                }
-            }
-
-            var candidateDistances = new int?[candidates.Count];
-            int foundCount = 0;
-
-            int minX = Math.Min(bbMin.X, towerPosition.X) - PATHABILITY_SEARCH_MARGIN_TILES;
-            int minY = Math.Min(bbMin.Y, towerPosition.Y) - PATHABILITY_SEARCH_MARGIN_TILES;
-            int maxX = Math.Max(bbMax.X, towerPosition.X) + PATHABILITY_SEARCH_MARGIN_TILES;
-            int maxY = Math.Max(bbMax.Y, towerPosition.Y) + PATHABILITY_SEARCH_MARGIN_TILES;
-
-            var distances = new Dictionary<Tile2i, int>();
-            var queue = new Queue<Tile2i>();
-            distances[start] = 0;
-            queue.Enqueue(start);
-
-            int visitedSinceBudgetCheck = 0;
-            while (queue.Count > 0 && distances.Count < MAX_PATHABILITY_SEARCH_TILES && foundCount < candidates.Count)
-            {
-                Tile2i current = queue.Dequeue();
-                int distance = distances[current];
-
-                if (candidateIndexesByTargetTile.TryGetValue(current, out List<int> targetCandidates))
-                {
-                    foreach (int candidateIndex in targetCandidates)
-                    {
-                        if (!candidateDistances[candidateIndex].HasValue)
-                        {
-                            candidateDistances[candidateIndex] = distance;
-                            foundCount++;
-                        }
-                    }
-                }
-
-                foreach (RelTile2i direction in s_pathabilitySearchDirections)
-                {
-                    Tile2i next = current + direction;
-                    if (next.X < minX || next.X > maxX || next.Y < minY || next.Y > maxY)
-                        continue;
-                    if (distances.ContainsKey(next))
-                        continue;
-                    if (!pathabilityProvider.IsPathable(next, pfParams.PathabilityQueryMask))
-                        continue;
-
-                    distances[next] = distance + 1;
-                    queue.Enqueue(next);
-                }
-
-                visitedSinceBudgetCheck++;
-                if (visitedSinceBudgetCheck >= TARGET_ESTIMATE_STEP_CHUNK
-                    && sliceTimer.ElapsedMilliseconds
-                        >= GetTargetPlanningSliceBudgetMilliseconds())
-                {
-                    visitedSinceBudgetCheck = 0;
-                    yield return null;
-                    sliceTimer.Restart();
-                }
-            }
-
-            for (int i = 0; i < candidates.Count; i++)
-            {
-                if (candidateDistances[i].HasValue)
-                {
-                    DesignationCandidate candidate = candidates[i];
-                    candidates[i] = new DesignationCandidate(
-                        candidate.Origin,
-                        candidate.Data,
-                        candidate.DistanceSqrToTower,
-                        candidateDistances[i]);
-                }
-
-                if (sliceTimer.ElapsedMilliseconds
-                    >= GetTargetPlanningSliceBudgetMilliseconds())
-                {
-                    yield return null;
-                    sliceTimer.Restart();
-                }
-            }
-        }
-
-        private static bool IsInteriorHoleCandidate(Tile2i origin, HashSet<Tile2i> placedOrigins)
-        {
-            return placedOrigins.Contains(origin + new RelTile2i(4, 0))
-                && placedOrigins.Contains(origin + new RelTile2i(-4, 0))
-                && placedOrigins.Contains(origin + new RelTile2i(0, 4))
-                && placedOrigins.Contains(origin + new RelTile2i(0, -4));
         }
 
         internal static bool TryFindNearestPathableTile(
@@ -713,9 +534,9 @@ namespace AutoForestryDesignations
                 && heightSW.IsNear(integerHeight, tolerance);
         }
 
-        internal static void CreateDesignationsForTower(IAreaManagingTower tower)
+        internal static void CreateDesignationsForTower(IAreaManagingTower tower, bool overrideTerrainDesignations)
         {
-            s_coroutineHost?.StartCoroutine(CreateDesignationsCoroutine(tower));
+            s_coroutineHost?.StartCoroutine(CreateDesignationsCoroutine(tower, overrideTerrainDesignations));
         }
 
         private static void QueueForestryInfoRefresh(IAreaManagingTower tower)
@@ -723,12 +544,5 @@ namespace AutoForestryDesignations
             if (tower is ForestryTower forestryTower)
                 AutoForestryDesignationsTicker.QueueForestryInfoRefresh(forestryTower);
         }
-
-
-        private static int ClampBatchSize(int value)
-        {
-            return System.Math.Max(1, System.Math.Min(MAX_BATCH_SIZE, value));
-        }
-
     }
 }

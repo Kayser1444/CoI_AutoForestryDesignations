@@ -1,7 +1,7 @@
 {
   "mod": "AutoForestryDesignations",
   "source_file": "src\\AFD.Localization.cs",
-  "total_keys": 93,
+  "total_keys": 82,
   "skip_keys": [
     "DesignerToolkit.ModName",
     "DesignerToolkit.RateLimitItemsPerMin",
@@ -10,176 +10,696 @@
     "DesignerToolkit.SettingsNumberFormatAuto"
   ],
   "keys": {
-    "AutoForestryDesignations.MaxTilesTip": {
-      "en": "Maximum number of designation tiles to place per run. 0 = no limit (∞).",
-      "context": "Tooltip for the Max Tiles step setting.",
-      "de": "Maximale Anzahl von Gebietsfeldern pro Lauf. 0 = keine Begrenzung (∞).",
-      "es": "Número máximo de casillas de designación a colocar por ejecución. 0 = sin límite (∞).",
-      "it": "Numero massimo di caselle di designazione da posizionare per ogni esecuzione. 0 = nessun limite (∞).",
-      "pt": "Número máximo de áreas de designação a colocar por execução. 0 = sem limite (∞).",
-      "ru": "Максимальное число клеток разметки за один запуск. 0 = без ограничения (∞).",
-      "sv": "Maximalt antal anvisningsrutor att placera per körning. 0 = ingen gräns (∞).",
-      "zh": "每次运行最多放置的规划地块数量。0 = 无限制（∞）。",
+    "AutoForestryDesignations.CreateDesignationsBtnTip": {
+      "en": "Create forestry designations in the tower area. Hold Shift while clicking to replace existing terrain designations for this scan only. All other filters still apply.",
+      "context": "Tooltip on the Create designations button.",
+      "de": "Erstellt Forstgebiete im Bereich des Turms. Halte beim Klicken die Umschalttaste gedrückt, um bestehende Geländemarkierungen nur für diesen Durchlauf zu ersetzen. Alle anderen Filter bleiben aktiv.",
+      "es": "Crea designaciones forestales en el área de la torre. Mantén pulsada Mayús al hacer clic para reemplazar las designaciones de terreno existentes solo en este escaneo. Los demás filtros siguen activos.",
+      "fr": null,
+      "it": "Crea designazioni forestali nell'area della torre. Tieni premuto Maiusc mentre fai clic per sostituire le designazioni del terreno esistenti solo per questa scansione. Tutti gli altri filtri restano attivi.",
+      "pt": "Cria designações florestais na área da torre. Mantenha Shift pressionado ao clicar para substituir as designações de terreno existentes apenas nesta varredura. Os demais filtros continuam ativos.",
+      "ru": "Создаёт разметку лесопосадок в зоне вышки. Удерживайте Shift при щелчке, чтобы заменить существующую разметку местности только при этом сканировании. Все остальные фильтры остаются в силе.",
+      "sv": "Skapa skogsbruksanvisningar i tornets område. Håll ned Skift när du klickar för att ersätta befintliga terränganvisningar vid just den här sökningen. Övriga filter gäller fortfarande.",
+      "zh": "在林业塔管理区域内创建林业规划。按住 Shift 点击可仅在本次扫描中替换已有的地形规划。其他筛选条件仍然生效。",
       "references": {
         "de": {
+          "All": "Alle",
+          "Hold": "Halte",
           "Place": "Platzieren",
-          "No limit": "Keine Begrenzung",
-          "tiles": "Felder"
-        },
-        "es": {
-          "Place": "Colocar",
-          "No limit": "Sin límite",
-          "tiles": "casillas",
-          "Limit": "Límite"
-        },
-        "it": {
-          "Place": "Posiziona",
-          "No limit": "Nessun limite",
-          "tiles": "caselle",
-          "Limit": "max"
-        },
-        "pt": {
-          "Place": "Colocar",
-          "No limit": "Sem limite",
-          "tiles": "quadrados",
-          "Limit": "Limite"
-        },
-        "ru": {
-          "Place": "Разместить",
-          "No limit": "Не ограничено",
-          "tiles": "плиток",
-          "Limit": "Ограничить"
-        },
-        "sv": {
-          "Place": "Placera",
-          "No limit": "Ingen begränsning",
-          "tiles": "rutor",
-          "Limit": "Gräns"
-        },
-        "zh": {
-          "Place": "放置",
-          "No limit": "无限制",
-          "tiles": "格",
-          "Limit": "上限"
-        }
-      }
-    },
-    "AutoForestryDesignations.PressToScanComposition": {
-      "en": "Press ↺ to scan forestry composition.",
-      "context": "Prompt shown in the Forestry information panel before the first scan.",
-      "de": "↺ drücken, um die Forstübersicht zu scannen.",
-      "es": "Pulsa ↺ para escanear la composición forestal.",
-      "it": "Premere ↺ per analizzare la composizione del bosco.",
-      "pt": "Pressione ↺ para examinar a composição florestal.",
-      "ru": "Нажмите ↺, чтобы просканировать состав леса.",
-      "sv": "Tryck på ↺ för att skanna skogsbruksöversikten.",
-      "zh": "按 ↺ 扫描林业组成。",
-      "references": {
-        "de": {
-          "Composition": "Zusammensetzung",
+          "Forestry designation": "Forstgebiet",
+          "Designations": "Gebiete",
+          "Replace": "Ersetzen",
+          "Other": "Sonstige",
           "Forestry": "Forstwirtschaft"
         },
         "es": {
-          "Composition": "Composición",
+          "All": "Todos",
+          "Hold": "Mantener pulsado",
+          "Place": "Colocar",
+          "Forestry designation": "Designación forestal",
+          "Designations": "Designaciones",
+          "Replace": "Reemplazar",
+          "Other": "Otros",
           "Forestry": "Bosques"
         },
+        "fr": {
+          "All": "Tous",
+          "Hold": "Maintenir",
+          "Place": "Placer",
+          "Forestry designation": "Désignation forestière",
+          "Designations": "Désignations",
+          "Replace": "Remplacer",
+          "Other": "Autre",
+          "Forestry": "Exploitation forestière"
+        },
         "it": {
-          "Composition": "Composizione",
+          "All": "Tutti",
+          "Hold": "Tieni premuto",
+          "Place": "Posiziona",
+          "Forestry designation": "Designazione forestale",
+          "Designations": "Designazioni",
+          "Replace": "Sostituisci",
+          "Other": "Altro",
           "Forestry": "Gestione forestale"
         },
         "pt": {
-          "Composition": "Composição",
+          "All": "Todos",
+          "Hold": "Segure",
+          "Place": "Colocar",
+          "Forestry designation": "Designação florestal",
+          "Designations": "Designações",
+          "Replace": "Substituir.",
+          "Other": "Outros",
           "Forestry": "Silvicultura"
         },
         "ru": {
-          "Composition": "Состав",
+          "All": "Все",
+          "Hold": "Удерживайте",
+          "Place": "Разместить",
+          "Forestry designation": "Разметка лесного хозяйства",
+          "Designations": "Разметка",
+          "Replace": "Заменить",
+          "Other": "Прочее",
           "Forestry": "Лесное хозяйство"
         },
         "sv": {
-          "Composition": "Komposition",
+          "All": "Alla",
+          "Hold": "Håll ned",
+          "Place": "Placera",
+          "Forestry designation": "Skogsbruks\\u00ADanvisning",
+          "Designations": "Anvisningar",
+          "Replace": "Ersätt",
+          "Other": "Övrigt",
           "Forestry": "Skogsbruk"
         },
         "zh": {
-          "Composition": "成分",
+          "All": "所有",
+          "Hold": "按住",
+          "Place": "放置",
+          "Forestry designation": "林业规划区",
+          "Designations": "规划",
+          "Replace": "替换",
+          "Other": "其他",
           "Forestry": "林业"
         }
       }
     },
-    "AutoForestryDesignations.SettingsBatchSizeTip": {
-      "en": "Number of designations placed per frame. Lower = more responsive; higher = faster scans. Clamped 1–200.",
-      "context": "Tooltip for the Batch Size step control in the settings tab.",
-      "de": "Anzahl der Markierungen pro Frame. Niedriger = reaktionsschneller; höher = schnellere Scans. Begrenzt auf 1-200.",
-      "es": "Número de designaciones colocadas por fotograma. Menor = más respuesta; mayor = escaneos más rápidos. Limitado a 1-200.",
-      "it": "Numero di designazioni piazzate per frame. Più basso = maggiore reattività; più alto = scansioni più rapide. Limitato a 1-200.",
-      "pt": "Número de designações colocadas por quadro. Menor = mais responsivo; maior = varreduras mais rápidas. Limitado a 1-200.",
-      "ru": "Количество разметок, размещаемых за кадр. Меньше = отзывчивее; больше = быстрее сканирование. Ограничено 1-200.",
-      "sv": "Antal markeringar som placeras per bildruta. Lägre = bättre respons; högre = snabbare skanning. Begränsat till 1-200.",
-      "zh": "每帧放置的规划数量。较低 = 响应更流畅；较高 = 扫描更快。限制在 1-200。",
+    "AutoForestryDesignations.OnlyReachableTilesTip": {
+      "en": "Check that every plantable position can be reached from the tower by all loaded tree planters and harvesters, including unresearched models.",
+      "context": "Tooltip for the Reachable Tiles Only toggle setting.",
+      "de": "Prüft, ob alle geladenen Baumsetzmaschinen und Holzvollernter jede bepflanzbare Stelle vom Turm aus erreichen können, auch noch nicht erforschte Modelle.",
+      "es": "Comprueba que todos los modelos cargados de plantadoras y cosechadoras de árboles puedan llegar desde la torre a cada punto apto para plantar, incluso los modelos aún sin investigar.",
+      "fr": null,
+      "it": "Verifica che ogni punto adatto alla piantagione sia raggiungibile dalla torre da tutti i modelli caricati di piantatrici e abbattitrici, anche quelli non ancora ricercati.",
+      "pt": "Verifica se todos os modelos carregados de plantadeiras e colheitadeiras florestais conseguem alcançar cada ponto de plantio a partir da torre, inclusive os modelos ainda não pesquisados.",
+      "ru": "Проверяет, могут ли все загруженные модели лесопосадочных машин и харвестеров добраться от вышки до каждого места посадки, включая ещё не исследованные модели.",
+      "sv": "Kontrollera att alla inlästa modeller av trädplanterare och skördare kan nå varje planterbar ruta från tornet, även modeller som ännu inte har forskats fram.",
+      "zh": "检查所有已加载的植树机和伐木机型号能否从林业塔到达每个可种植位置，包括尚未研究的型号。",
       "references": {
         "de": {
-          "Place": "Platzieren",
-          "Designations": "Gebiete"
+          "All": "Alle",
+          "Search": "Suchbegriff",
+          "Research": "Forschung",
+          "AND": "UND",
+          "tree": "Baum",
+          "Tree planter": "Baumpflanzmaschine"
         },
         "es": {
-          "Place": "Colocar",
-          "Designations": "Designaciones"
+          "All": "Todos",
+          "Search": "Buscar",
+          "Research": "Investigación",
+          "AND": "Y",
+          "tree": "árbol",
+          "Tree planter": "Plantador de árboles"
+        },
+        "fr": {
+          "All": "Tous",
+          "Search": "Rechercher",
+          "Research": "Recherche",
+          "AND": "Et",
+          "tree": "arbre",
+          "Tree planter": "Planteuse d'arbre"
         },
         "it": {
-          "Place": "Posiziona",
-          "Designations": "Designazioni"
+          "All": "Tutti",
+          "Search": "Cerca",
+          "Research": "Progresso della ricerca",
+          "AND": "E",
+          "tree": "albero",
+          "Tree planter": "Piantatrice"
         },
         "pt": {
-          "Place": "Colocar",
-          "Designations": "Designações"
+          "All": "Todos",
+          "Search": "Pesquisar",
+          "Research": "Pesquisa",
+          "AND": "E",
+          "tree": "árvore",
+          "Tree planter": "Plantadora de árvores"
         },
         "ru": {
-          "Place": "Разместить",
-          "Designations": "Разметка"
+          "All": "Все",
+          "Search": "Поиск",
+          "Research": "Исследования",
+          "AND": "И",
+          "tree": "дерево",
+          "Tree planter": "Лесо\\u00ADпосадочная машина"
         },
         "sv": {
-          "Place": "Placera",
-          "Designations": "Anvisningar"
+          "All": "Alla",
+          "Search": "Sök",
+          "Research": "Forskning",
+          "AND": "OCH",
+          "tree": "Träd",
+          "Tree planter": "Träd\\u00ADplanterare"
         },
         "zh": {
-          "Place": "放置",
-          "Designations": "规划"
+          "All": "所有",
+          "Search": "搜索",
+          "Research": "研究",
+          "tree": "树",
+          "Tree planter": "植树机"
         }
       }
     },
-    "AutoForestryDesignations.SettingsSaveFailed": {
-      "en": "Save failed — check the log",
-      "context": "Status message shown when settings save fails.",
-      "de": "Speichern fehlgeschlagen - Log prüfen",
-      "es": "Error al guardar - revisa el registro",
-      "it": "Salvataggio non riuscito - controlla il log",
-      "pt": "Falha ao salvar - verifique o log",
-      "ru": "Не удалось сохранить — проверьте журнал",
-      "sv": "Sparning misslyckades - kontrollera loggen",
-      "zh": "保存失败，请检查日志",
+    "AutoForestryDesignations.PlayerPreferences": {
+      "en": "Player preferences",
+      "context": "Forestry settings control.",
+      "de": "Spielereinstellungen",
+      "es": "Preferencias del jugador",
+      "fr": null,
+      "it": "Preferenze del giocatore",
+      "pt": "Preferências do jogador",
+      "ru": "Настройки игрока",
+      "sv": "Spelarinställningar",
+      "zh": "玩家偏好设置"
+    },
+    "AutoForestryDesignations.WorldSettings": {
+      "en": "World settings",
+      "context": "Forestry settings control.",
+      "de": "Welteinstellungen",
+      "es": "Ajustes del mundo",
+      "fr": null,
+      "it": "Impostazioni del mondo",
+      "pt": "Configurações do mundo",
+      "ru": "Настройки мира",
+      "sv": "Världsinställningar",
+      "zh": "世界设置",
       "references": {
         "de": {
-          "Save": "Speichern"
+          "Settings": "Einstellungen",
+          "World": "Welt"
         },
         "es": {
-          "Save": "Guardado"
+          "Settings": "Ajustes",
+          "World": "Mundo"
+        },
+        "fr": {
+          "Settings": "Paramètres",
+          "World": "Monde"
         },
         "it": {
-          "Save": "Salvataggi"
+          "Settings": "Impostazioni",
+          "World": "Mondo"
         },
         "pt": {
-          "Save": "Salvar"
+          "Settings": "Configurações",
+          "World": "Mundo"
         },
         "ru": {
-          "Save": "Сохранение"
+          "Settings": "Настройки",
+          "World": "Внешний мир"
         },
         "sv": {
-          "Save": "Sparfiler"
+          "Settings": "Inställningar",
+          "World": "Värld"
         },
         "zh": {
-          "Save": "保存"
+          "Settings": "设置",
+          "World": "外部世界"
+        }
+      }
+    },
+    "AutoForestryDesignations.NewWorldDefaults": {
+      "en": "New world defaults",
+      "context": "Forestry settings control.",
+      "de": "Standardwerte für neue Welten",
+      "es": "Valores predeterminados para mundos nuevos",
+      "fr": null,
+      "it": "Valori predefiniti per i nuovi mondi",
+      "pt": "Padrões para novos mundos",
+      "ru": "Параметры новых миров",
+      "sv": "Standardvärden för nya världar",
+      "zh": "新世界默认设置",
+      "references": {
+        "de": {
+          "New": "Neu",
+          "Default": "Standard",
+          "World": "Welt"
+        },
+        "es": {
+          "New": "Nuevo",
+          "Default": "Predeterminado",
+          "World": "Mundo"
+        },
+        "fr": {
+          "New": "Nouveau",
+          "Default": "Par défaut",
+          "World": "Monde"
+        },
+        "it": {
+          "New": "Nuovo",
+          "Default": "Predefinita",
+          "World": "Mondo"
+        },
+        "pt": {
+          "New": "Novo",
+          "Default": "Padrão",
+          "World": "Mundo"
+        },
+        "ru": {
+          "New": "Создать",
+          "Default": "Общая",
+          "World": "Внешний мир"
+        },
+        "sv": {
+          "New": "Ny",
+          "Default": "Standardzonen",
+          "World": "Värld"
+        },
+        "zh": {
+          "New": "新建",
+          "Default": "默认区域",
+          "World": "外部世界"
+        }
+      }
+    },
+    "AutoForestryDesignations.ResetValue": {
+      "en": "Reset to",
+      "context": "Forestry settings control.",
+      "de": "Zurücksetzen auf",
+      "es": "Restablecer a",
+      "fr": null,
+      "it": "Ripristina a",
+      "pt": "Restaurar para",
+      "ru": "Сбросить до значения",
+      "sv": "Återställ till",
+      "zh": "重置为"
+    },
+    "AutoForestryDesignations.InheritWorld": {
+      "en": "Use world setting",
+      "context": "Forestry settings control.",
+      "de": "Welteinstellung verwenden",
+      "es": "Usar el ajuste del mundo",
+      "fr": null,
+      "it": "Usa impostazione del mondo",
+      "pt": "Usar configuração do mundo",
+      "ru": "Использовать настройку мира",
+      "sv": "Använd världens inställning",
+      "zh": "使用世界设置",
+      "references": {
+        "de": {
+          "World": "Welt"
+        },
+        "es": {
+          "World": "Mundo"
+        },
+        "fr": {
+          "World": "Monde"
+        },
+        "it": {
+          "World": "Mondo"
+        },
+        "pt": {
+          "World": "Mundo"
+        },
+        "ru": {
+          "World": "Внешний мир"
+        },
+        "sv": {
+          "World": "Värld"
+        },
+        "zh": {
+          "World": "外部世界"
+        }
+      }
+    },
+    "AutoForestryDesignations.ResetPage": {
+      "en": "Reset this tab",
+      "context": "Forestry settings control.",
+      "de": "Diesen Reiter zurücksetzen",
+      "es": "Restablecer esta pestaña",
+      "fr": null,
+      "it": "Ripristina questa scheda",
+      "pt": "Redefinir esta aba",
+      "ru": "Сбросить настройки вкладки",
+      "sv": "Återställ fliken",
+      "zh": "重置此选项卡"
+    },
+    "AutoForestryDesignations.ConfirmReset": {
+      "en": "Confirm reset",
+      "context": "Forestry settings control.",
+      "de": "Zurücksetzen bestätigen",
+      "es": "Confirmar restablecimiento",
+      "fr": null,
+      "it": "Conferma ripristino",
+      "pt": "Confirmar redefinição",
+      "ru": "Подтвердить сброс",
+      "sv": "Bekräfta återställning",
+      "zh": "确认重置",
+      "references": {
+        "de": {
+          "Confirm": "Bestätigen"
+        },
+        "es": {
+          "Confirm": "Confirmar"
+        },
+        "fr": {
+          "Confirm": "Valider"
+        },
+        "it": {
+          "Confirm": "Conferma"
+        },
+        "pt": {
+          "Confirm": "Confirmar"
+        },
+        "ru": {
+          "Confirm": "Подтвердить"
+        },
+        "sv": {
+          "Confirm": "Bekräfta"
+        },
+        "zh": {
+          "Confirm": "确认"
+        }
+      }
+    },
+    "AutoForestryDesignations.CancelReset": {
+      "en": "Cancel",
+      "context": "Forestry settings control.",
+      "de": "Abbrechen",
+      "es": "Cancelar",
+      "fr": null,
+      "it": "Annulla",
+      "pt": "Cancelar",
+      "ru": "Отмена",
+      "sv": "Avbryt",
+      "zh": "取消",
+      "references": {
+        "de": {
+          "Cancel": "Abbrechen"
+        },
+        "es": {
+          "Cancel": "Cancelar"
+        },
+        "fr": {
+          "Cancel": "Annuler"
+        },
+        "it": {
+          "Cancel": "Annulla"
+        },
+        "pt": {
+          "Cancel": "Cancelar"
+        },
+        "ru": {
+          "Cancel": "Отмена"
+        },
+        "sv": {
+          "Cancel": "Avbryt"
+        },
+        "zh": {
+          "Cancel": "取消"
+        }
+      }
+    },
+    "AutoForestryDesignations.SaveDefaults": {
+      "en": "Save as new world defaults",
+      "context": "Forestry settings control.",
+      "de": "Als Standard für neue Welten speichern",
+      "es": "Guardar como valores predeterminados para mundos nuevos",
+      "fr": null,
+      "it": "Salva come predefiniti per i nuovi mondi",
+      "pt": "Salvar como padrão para novos mundos",
+      "ru": "Сохранить для новых миров",
+      "sv": "Spara som standard för nya världar",
+      "zh": "保存为新世界默认设置",
+      "references": {
+        "de": {
+          "New": "Neu",
+          "Default": "Standard",
+          "Save": "Speichern",
+          "World": "Welt"
+        },
+        "es": {
+          "New": "Nuevo",
+          "Default": "Predeterminado",
+          "Save": "Guardado",
+          "World": "Mundo"
+        },
+        "fr": {
+          "New": "Nouveau",
+          "Default": "Par défaut",
+          "Save": "Sauvegarde",
+          "World": "Monde"
+        },
+        "it": {
+          "New": "Nuovo",
+          "Default": "Predefinita",
+          "Save": "Salvataggi",
+          "World": "Mondo"
+        },
+        "pt": {
+          "New": "Novo",
+          "Default": "Padrão",
+          "Save": "Salvar",
+          "World": "Mundo"
+        },
+        "ru": {
+          "New": "Создать",
+          "Default": "Общая",
+          "Save": "Сохранение",
+          "World": "Внешний мир"
+        },
+        "sv": {
+          "New": "Ny",
+          "Default": "Standardzonen",
+          "Save": "Sparfiler",
+          "World": "Värld"
+        },
+        "zh": {
+          "New": "新建",
+          "Default": "默认区域",
+          "Save": "保存",
+          "World": "外部世界"
+        }
+      }
+    },
+    "AutoForestryDesignations.DefaultsSaved": {
+      "en": "New world defaults saved.",
+      "context": "Forestry settings control.",
+      "de": "Standardwerte für neue Welten gespeichert.",
+      "es": "Se han guardado los valores predeterminados para mundos nuevos.",
+      "fr": null,
+      "it": "Valori predefiniti per i nuovi mondi salvati.",
+      "pt": "Padrões para novos mundos salvos.",
+      "ru": "Параметры новых миров сохранены.",
+      "sv": "Standardvärden för nya världar har sparats.",
+      "zh": "已保存新世界默认设置。",
+      "references": {
+        "de": {
+          "New": "Neu",
+          "Default": "Standard",
+          "World": "Welt",
+          "Saved": "Gespeichert"
+        },
+        "es": {
+          "New": "Nuevo",
+          "Default": "Predeterminado",
+          "World": "Mundo",
+          "Saved": "Guardado"
+        },
+        "fr": {
+          "New": "Nouveau",
+          "Default": "Par défaut",
+          "World": "Monde",
+          "Saved": "Sauvegardé"
+        },
+        "it": {
+          "New": "Nuovo",
+          "Default": "Predefinita",
+          "World": "Mondo",
+          "Saved": "Data di salvataggio"
+        },
+        "pt": {
+          "New": "Novo",
+          "Default": "Padrão",
+          "World": "Mundo",
+          "Saved": "Salvo"
+        },
+        "ru": {
+          "New": "Создать",
+          "Default": "Общая",
+          "World": "Внешний мир",
+          "Saved": "Сохранено"
+        },
+        "sv": {
+          "New": "Ny",
+          "Default": "Standardzonen",
+          "World": "Värld",
+          "Saved": "Sparad"
+        },
+        "zh": {
+          "New": "新建",
+          "Default": "默认区域",
+          "World": "外部世界",
+          "Saved": "已保存"
+        }
+      }
+    },
+    "AutoForestryDesignations.SettingsForestryPanelCollapsedTip": {
+      "en": "Collapse the forestry designations panel across all towers and worlds.",
+      "context": "Tooltip for the Forestry panel collapsed toggle.",
+      "de": "Klappt den Bereich „Forstgebiete“ für alle Türme in allen Welten ein.",
+      "es": "Contrae el panel de designaciones forestales en todas las torres de todos los mundos.",
+      "fr": null,
+      "it": "Comprimi il pannello delle designazioni forestali per tutte le torri in tutti i mondi.",
+      "pt": "Recolhe o painel de designações florestais em todas as torres de todos os mundos.",
+      "ru": "Свернуть панель «Разметка лесопосадок» для всех вышек во всех мирах.",
+      "sv": "Fäll ihop panelen Skogsbruksanvisningar för alla torn i alla världar.",
+      "zh": "在所有世界中折叠所有林业塔的林业规划面板。",
+      "references": {
+        "de": {
+          "All": "Alle",
+          "Forestry designation": "Forstgebiet",
+          "Designations": "Gebiete",
+          "AND": "UND",
+          "World": "Welt",
+          "Forestry": "Forstwirtschaft"
+        },
+        "es": {
+          "All": "Todos",
+          "Forestry designation": "Designación forestal",
+          "Designations": "Designaciones",
+          "AND": "Y",
+          "World": "Mundo",
+          "Forestry": "Bosques"
+        },
+        "fr": {
+          "All": "Tous",
+          "Forestry designation": "Désignation forestière",
+          "Designations": "Désignations",
+          "AND": "Et",
+          "World": "Monde",
+          "Forestry": "Exploitation forestière"
+        },
+        "it": {
+          "All": "Tutti",
+          "Forestry designation": "Designazione forestale",
+          "Designations": "Designazioni",
+          "AND": "E",
+          "World": "Mondo",
+          "Forestry": "Gestione forestale"
+        },
+        "pt": {
+          "All": "Todos",
+          "Forestry designation": "Designação florestal",
+          "Designations": "Designações",
+          "AND": "E",
+          "World": "Mundo",
+          "Forestry": "Silvicultura"
+        },
+        "ru": {
+          "All": "Все",
+          "Forestry designation": "Разметка лесного хозяйства",
+          "Designations": "Разметка",
+          "AND": "И",
+          "World": "Внешний мир",
+          "Forestry": "Лесное хозяйство"
+        },
+        "sv": {
+          "All": "Alla",
+          "Forestry designation": "Skogsbruks\\u00ADanvisning",
+          "Designations": "Anvisningar",
+          "AND": "OCH",
+          "World": "Värld",
+          "Forestry": "Skogsbruk"
+        },
+        "zh": {
+          "All": "所有",
+          "Forestry designation": "林业规划区",
+          "Designations": "规划",
+          "World": "外部世界",
+          "Forestry": "林业"
+        }
+      }
+    },
+    "AutoForestryDesignations.SettingsInfoPanelCollapsedTip": {
+      "en": "Collapse the forestry information panel across all towers and worlds.",
+      "context": "Tooltip for the Forestry info panel collapsed toggle.",
+      "de": "Klappt den Bereich „Forstinformationen“ für alle Türme in allen Welten ein.",
+      "es": "Contrae el panel de información forestal en todas las torres de todos los mundos.",
+      "fr": null,
+      "it": "Comprimi il pannello delle informazioni sul settore forestale per tutte le torri in tutti i mondi.",
+      "pt": "Recolhe o painel de informações florestais em todas as torres de todos os mundos.",
+      "ru": "Свернуть панель «Информация о лесном хозяйстве» для всех вышек во всех мирах.",
+      "sv": "Fäll ihop panelen Skogsbruksinformation för alla torn i alla världar.",
+      "zh": "在所有世界中折叠所有林业塔的林业信息面板。",
+      "references": {
+        "de": {
+          "All": "Alle",
+          "AND": "UND",
+          "World": "Welt",
+          "Information": "Informationen",
+          "Forestry": "Forstwirtschaft"
+        },
+        "es": {
+          "All": "Todos",
+          "AND": "Y",
+          "World": "Mundo",
+          "Information": "Información",
+          "Forestry": "Bosques"
+        },
+        "fr": {
+          "All": "Tous",
+          "AND": "Et",
+          "World": "Monde",
+          "Information": "Informations",
+          "Forestry": "Exploitation forestière"
+        },
+        "it": {
+          "All": "Tutti",
+          "AND": "E",
+          "World": "Mondo",
+          "Information": "Informazioni",
+          "Forestry": "Gestione forestale"
+        },
+        "pt": {
+          "All": "Todos",
+          "AND": "E",
+          "World": "Mundo",
+          "Information": "Informações",
+          "Forestry": "Silvicultura"
+        },
+        "ru": {
+          "All": "Все",
+          "AND": "И",
+          "World": "Внешний мир",
+          "Information": "Информация",
+          "Forestry": "Лесное хозяйство"
+        },
+        "sv": {
+          "All": "Alla",
+          "AND": "OCH",
+          "World": "Värld",
+          "Forestry": "Skogsbruk"
+        },
+        "zh": {
+          "All": "所有",
+          "World": "外部世界",
+          "Information": "信息",
+          "Forestry": "林业"
         }
       }
     }
   },
-  "keys_needing_translation": 4
+  "keys_needing_translation": 82
 }

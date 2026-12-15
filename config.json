@@ -1,6 +1,40 @@
 {
+  "only_fertile_tiles": {
+    "default": true,
+    "description": "Require fertile ground throughout each forestry designation."
+  },
+  "avoid_tiles_with_trees": {
+    "default": false,
+    "description": "Skip designations containing trees."
+  },
+  "avoid_flat_tiles": {
+    "default": false,
+    "description": "Skip flat terrain."
+  },
+  "only_reachable_tiles": {
+    "default": true,
+    "description": "Require access for all loaded planters and harvesters."
+  },
+  "target_yield": {
+    "default": 0,
+    "is_integer": true,
+    "description": "Target sustainable wood per month. Zero means no target.",
+    "min": 0
+  },
+  "mark_harvest_ready_for_harvest": {
+    "default": false,
+    "description": "Mark harvest-ready trees after creating designations."
+  },
+  "truck_pooling_enabled": {
+    "default": true,
+    "description": "Pool trucks assigned to forestry towers."
+  },
+  "forestry_vehicle_optimizations": {
+    "default": true,
+    "description": "Enable forestry vehicle optimizations."
+  },
   "afdTowerSettingsStateJson": {
-    "default": "{\"schemaVersion\":3,\"worldSettings\":{\"overrideTerrainDesignations\":false,\"avoidFlatTiles\":false,\"targetYield\":0,\"forestryVehicleOptimizations\":true},\"towerSettings\":[]}",
+    "default": "{\"schemaVersion\":4,\"worldSettings\":{},\"towerSettings\":[]}",
     "description": "Internal saved state for Auto Forestry Designations tower settings."
   },
   "afdPendingVehicleAllocations": {

@@ -88,12 +88,12 @@ foreach ($file in $filesToInclude) {
 }
 
 $translationsDir = Join-Path $PSScriptRoot 'translations'
-if (Test-Path $translationsDir) {
-    $packageTranslationsDir = Join-Path $packageRootDir 'translations'
-    New-Item -ItemType Directory -Path $packageTranslationsDir -Force | Out-Null
-    Get-ChildItem -Path $translationsDir -Filter '*.json' -File |
-        Where-Object { -not $_.Name.StartsWith('.') } |
-        Copy-Item -Destination $packageTranslationsDir -Force
+# Native translation exports (source.json and template.json) are for review only.
+$packageTranslationsDir = Join-Path $packageRootDir 'translations'
+New-Item -ItemType Directory -Path $packageTranslationsDir -Force | Out-Null
+foreach ($language in @('de', 'en', 'es', 'it', 'pt_BR', 'ru', 'sv', 'zh_Hans')) {
+    $bundle = Join-Path $translationsDir "$language.json"
+    Copy-Item -LiteralPath $bundle -Destination $packageTranslationsDir -Force -ErrorAction Stop
 }
 
 if (Test-Path $zipPath) {

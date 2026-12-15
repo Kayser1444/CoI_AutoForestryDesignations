@@ -2,7 +2,7 @@
 
 Kayser's Automatic Forestry Designations is the long-awaited sister mod to **Automatic Terrain Designations**, bringing the same one-click quality-of-life spirit to forestry towers.
 
-Download the latest release: https://github.com/Kayser1444/CoI_AutoForestryDesignations/releases/latest
+[Download from the Captain of Industry Hub](https://coigame.com/Mod/5)
 
 Instead of painting forestry designations by hand, select a forestry tower and use **Create designations** to scan its area and fill eligible ground automatically. Use **Clear designations** to remove only forestry designations in that tower's area without touching mining, dumping, or leveling designations.
 
@@ -11,23 +11,25 @@ The mod also adds a live **Forestry information** panel to the tower inspector, 
 ## ⚙️ Features
 - 🌱 **Create designations** - scan the tower area and place forestry designations automatically.
 - 🗑️ **Clear designations** - remove forestry designations in the selected tower area without touching other designation types.
-- 🚚 **Reachable tiles only** - skip candidate tiles not reachable by vehicle pathfinding.
-- 📐 **Override terrain designations** - optionally allow forestry designations to replace existing mining, dumping, or leveling designations.
+- 🚚 **Reachable tiles only** - check every planting position against all loaded planters and harvesters, including unresearched models.
+- 📐 **Override terrain designations** - Shift-click **Create designations** to replace mining, dumping, or leveling orders for that run.
 - 🪨 **Avoid flat tiles** - use uneven, rough ground for forestry to preserve flat tiles for buildings.
 - 🍃 **Fertile tiles only** - place designations only where the ground supports tree growth.
 - 📍 **Closest tiles first** - fill reachable candidates by driving distance from the selected tower.
 - 🎯 **Target yield** - request a sustainable wood-per-month output instead of guessing a designation count; ∞ means no target.
 - 📊 **Forestry information panel** - inspect tree count, estimated capacity, maturity, sustainable yield, and growth buckets.
 - 🏗️ **Vehicle enqueueing** - order vehicle construction directly from the forestry tower's assignment UI, automatically routed to the closest depot by driving distance. Ordered vehicles are pre-assigned and will automatically join the tower once completed.
-- 🔧 **Configurable defaults** - edit `AFDsettings.json` for startup defaults; most options are also adjustable per tower in the inspector.
+- 🔧 **Configurable defaults** - choose player preferences, world settings and new world defaults. Use the reset arrow on a tower to follow the world setting again.
+
+The two panel preferences apply across worlds. **Save as new world defaults** copies your current world settings for future games. AFD imports supported settings from the previous ModConfigs file and removes it on a later launch after checking the migration.
 
 ## 📋 Notes
 - Compatible with vanilla saves.
 - Can be added to or removed from existing saves.
-- Requires Captain of Industry `0.8.5` or newer; older versions may work but are not supported or tested.
+- Requires Captain of Industry Update 4.3 (`0.8.8`) or newer.
 
 ## 💾 Installation
-- Download the latest version of the mod from GitHub Releases
+- Download the latest version from the [CoI Hub](https://coigame.com/Mod/5)
 - Extract the mod folder into your Captain of Industry mods directory (`%AppData%\Captain of Industry\Mods`)
 - Enable the mod when loading or starting a new game
 - Can be safely added and removed from saves
@@ -35,7 +37,8 @@ The mod also adds a live **Forestry information** panel to the tower inspector, 
 ## 🛠️ Build from source
 - Install the .NET SDK with .NET Framework 4.8 targeting support
 - Make sure Captain of Industry is installed, or set `CAPTAIN_INDUSTRY_MANAGED_PATH` to the game's `Captain of Industry_Data\Managed` directory
-- Run `./build.ps1 -Configuration Release`
+- Place [CoI_AutoHelpers](https://github.com/Kayser1444/CoI_AutoHelpers) at `external/CoI_AutoHelpers` inside the AFD directory
+- Run `./build.ps1 -Configuration Release -Package`
 - The release zip is created in the project root
 
 ## 📜 License

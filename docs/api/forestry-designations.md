@@ -37,15 +37,21 @@ at startup because changing eligibility does not immediately reassign trucks.
 
 ```csharp
 void CreateDesignationsForTower(IAreaManagingTower tower)
+void CreateDesignationsForTower(IAreaManagingTower tower, bool overrideTerrainDesignations)
 ```
 
-Scans the tower's area and creates forestry designations according to the world
-designation behavior setting and the tower's current per-tower settings (fertile
-tiles only, avoid flat tiles, target yield, and so on). The scan runs as a
-coroutine and may span multiple frames. A finite target plans toward the tower's
-projected sustainable wood output; ∞ means no target. Existing designations are
-not removed unless the world-level **Override terrain designations** setting is
-enabled.
+The original method preserves existing terrain designations. Pass
+`overrideTerrainDesignations: true` to request the same replacement behavior
+as Shift-click for one scan. The flag is captured when the scan starts and
+all other filters still apply. The coroutine may span several frames.
+
+A tower inherits each world setting until the player explicitly overrides it.
+With reachability enabled, AFD checks each potential planting site against
+every loaded tree planter and harvester profile. AFD tries the normal working
+distance first. If that fails for a particular site and vehicle, it tries the
+game’s retry distance and height limits once. Only a failed first attempt can
+contribute a retry distance to the plot's driving estimate. A finite target plans toward
+sustainable wood output per month. Zero means no target.
 
 ```csharp
 void ClearDesignationsForTower(IAreaManagingTower tower)
@@ -100,7 +106,7 @@ integration points:
 
 - the designation scan coroutine and its filtering pipeline
 - pathability search internals (`s_pathabilitySearchDirections`, BFS logic)
-- per-tower `AFDTowerSettings` field access and mutation
+- per-tower override storage and mutation
 - tree data sampling and growth bucket calculation internals
 - the parsing details of `AFDsettings.json`
 - `AfdLocalization` static class members

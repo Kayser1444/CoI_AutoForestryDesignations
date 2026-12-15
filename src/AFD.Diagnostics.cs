@@ -57,25 +57,8 @@ namespace AutoForestryDesignations
             return true;
         }
 
-        internal static bool TrySetSessionLevel(string? value, out string error)
-        {
-            if (string.Equals(value?.Trim(), "default", StringComparison.OrdinalIgnoreCase))
-            {
-                s_level = GetConfiguredLevel();
-                error = string.Empty;
-                return true;
-            }
-
-            if (!TryParseLevel(value, out AfdDiagnosticLevel parsed))
-            {
-                error = "Use Default, Warning, Info, Debug, or Trace.";
-                return false;
-            }
-
-            s_level = parsed;
-            error = string.Empty;
-            return true;
-        }
+        internal static bool IsValid(string value) =>
+            string.Equals(value.Trim(), "default", StringComparison.OrdinalIgnoreCase) || TryParseLevel(value, out _);
 
         internal static string Describe()
             => $"active={s_level}, configured={s_configuredLevel}, buildDefault={BuildDefaultLevel}";
@@ -97,13 +80,6 @@ namespace AutoForestryDesignations
             if (IsEnabled(AfdDiagnosticLevel.Trace))
                 logger.Info(message);
         }
-
-        private static AfdDiagnosticLevel GetConfiguredLevel()
-            => string.Equals(s_configuredLevel, "Default", StringComparison.OrdinalIgnoreCase)
-                ? BuildDefaultLevel
-                : Enum.TryParse(s_configuredLevel, true, out AfdDiagnosticLevel parsed)
-                    ? parsed
-                    : BuildDefaultLevel;
 
         private static bool TryParseLevel(string? value, out AfdDiagnosticLevel level)
         {

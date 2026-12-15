@@ -27,8 +27,10 @@ string dirPath = Path.Combine(root, "translations");
 Dictionary<string, string> Read(string file) => JsonDocument.Parse(File.ReadAllText(file)).RootElement
     .EnumerateArray().ToDictionary(e => e[0].GetString()!, e => e[1].GetString()!);
 var english = Read(Path.Combine(dirPath, "en.json"));
-Check(english.Count == 93, "Expected the full AFD string set.");
-foreach (string file in Directory.GetFiles(dirPath, "*.json").Where(f => !Path.GetFileName(f).StartsWith('.')))
+Check(english.Count == 82, "Expected the full AFD string set.");
+string[] locales = { "sv.json", "de.json", "es.json", "it.json", "pt_BR.json", "ru.json", "zh_Hans.json" };
+var bundles = locales.Prepend("en.json").Select(name => Path.Combine(dirPath, name)).ToArray();
+foreach (string file in bundles)
 {
     var entries = Read(file);
     Check(entries.Keys.ToHashSet().SetEquals(english.Keys), "Incomplete bundle: " + file);
@@ -75,9 +77,9 @@ if (native)
     Directory.CreateDirectory(fixture);
     try
     {
-        foreach (string file in Directory.GetFiles(dirPath, "*.json")) File.Copy(file, Path.Combine(fixture, Path.GetFileName(file)));
+        foreach (string file in bundles) File.Copy(file, Path.Combine(fixture, Path.GetFileName(file)));
         lm.GetMethod("RegisterModTranslations")!.Invoke(null, new object[] { modId, fixture });
-        foreach (string filename in new[] { "sv.json", "de.json", "es.json", "it.json", "pt_BR.json", "ru.json", "zh_Hans.json" })
+        foreach (string filename in locales)
         {
             Load(filename);
             var expected = Read(Path.Combine(fixture, filename));
@@ -124,7 +126,7 @@ else
     Directory.CreateDirectory(fixture);
     try
     {
-        foreach (string file in Directory.GetFiles(dirPath, "*.json")) File.Copy(file, Path.Combine(fixture, Path.GetFileName(file)));
+        foreach (string file in bundles) File.Copy(file, Path.Combine(fixture, Path.GetFileName(file)));
         File.WriteAllText(Path.Combine(fixture, "source.json"), "{\"metadata\":{}}");
         File.WriteAllText(Path.Combine(fixture, "template.json"), "[]");
         object options = ctor.Invoke(new object[] { fixture, afd, new[] { modId + "." }, policy });

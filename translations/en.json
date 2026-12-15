@@ -29,7 +29,7 @@
   ],
   [
     "AutoForestryDesignations.CreateDesignationsBtnTip",
-    "Scan the tower area and place forestry designations."
+    "Create forestry designations in the tower area. Hold Shift while clicking to replace existing terrain designations for this scan only. All other filters still apply."
   ],
   [
     "AutoForestryDesignations.ClearDesignationsBtnTip",
@@ -61,15 +61,7 @@
   ],
   [
     "AutoForestryDesignations.OnlyReachableTilesTip",
-    "When enabled, skip designation tiles that are not reachable by vehicle pathability from the tower area."
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsLabel",
-    "Override terrain designations"
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsTip",
-    "Allow forestry designations to replace existing terrain designations, including mining, dumping, or leveling. Default: off."
+    "Check that every plantable position can be reached from the tower by all loaded tree planters and harvesters, including unresearched models."
   ],
   [
     "AutoForestryDesignations.AvoidFlatTilesLabel",
@@ -86,18 +78,6 @@
   [
     "AutoForestryDesignations.TargetYieldTip",
     "Target sustainable wood production per in-game month. ∞ = no target (stored as 0)."
-  ],
-  [
-    "AutoForestryDesignations.TargetYieldLegacyTipFmt",
-    "Legacy maximum designations retained: {0}."
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesLabel",
-    "Maximum number of designations"
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesTip",
-    "Maximum number of designation tiles to place per run. 0 = no limit (∞)."
   ],
   [
     "AutoForestryDesignations.TruckPoolingLabel",
@@ -208,36 +188,48 @@
     "Hover to highlight trees in this stage.\nClick to mark or unmark them for harvest."
   ],
   [
+    "AutoForestryDesignations.PlayerPreferences",
+    "Player preferences"
+  ],
+  [
+    "AutoForestryDesignations.WorldSettings",
+    "World settings"
+  ],
+  [
+    "AutoForestryDesignations.NewWorldDefaults",
+    "New world defaults"
+  ],
+  [
+    "AutoForestryDesignations.ResetValue",
+    "Reset to"
+  ],
+  [
+    "AutoForestryDesignations.InheritWorld",
+    "Use world setting"
+  ],
+  [
+    "AutoForestryDesignations.ResetPage",
+    "Reset this tab"
+  ],
+  [
+    "AutoForestryDesignations.ConfirmReset",
+    "Confirm reset"
+  ],
+  [
+    "AutoForestryDesignations.CancelReset",
+    "Cancel"
+  ],
+  [
+    "AutoForestryDesignations.SaveDefaults",
+    "Save as new world defaults"
+  ],
+  [
+    "AutoForestryDesignations.DefaultsSaved",
+    "New world defaults saved."
+  ],
+  [
     "AutoForestryDesignations.SettingsModName",
     "Auto Forestry Designations"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabDefaults",
-    "Defaults"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabGameSettings",
-    "Game settings"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingForestryTowerDefaults",
-    "Tower settings defaults"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingDesignationDefaults",
-    "Designation behaviors"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingScanPerformance",
-    "Scan performance"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingPanelDefaults",
-    "Tower panels defaults"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingOptimizations",
-    "Optimizations"
   ],
   [
     "AutoForestryDesignations.SettingsAvoidTilesWithTreesLabel",
@@ -256,20 +248,12 @@
     "After creating designations, automatically mark trees that meet the tower's harvest threshold for harvesting."
   ],
   [
-    "AutoForestryDesignations.SettingsBatchSizeLabel",
-    "Batch size"
-  ],
-  [
-    "AutoForestryDesignations.SettingsBatchSizeTip",
-    "Number of designations placed per frame. Lower = more responsive; higher = faster scans. Clamped 1–200."
-  ],
-  [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedLabel",
     "Forestry panel collapsed"
   ],
   [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedTip",
-    "Default collapsed state for the Forestry designations panel when a tower inspector is opened."
+    "Collapse the forestry designations panel across all towers and worlds."
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedLabel",
@@ -277,35 +261,7 @@
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedTip",
-    "Default collapsed state for the Forestry information panel when a tower inspector is opened."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobal",
-    "Save as config"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobalTooltip",
-    "Save these settings to AFDsettings.json. They will be used as the defaults for all new games."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSavedToFile",
-    "Saved to AFDsettings.json."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveFailed",
-    "Save failed — check the log"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaults",
-    "Reset to defaults"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaultsTooltip",
-    "Reset all designation and panel defaults to their built-in values. (Does not automatically save them as config.)"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoredDefaults",
-    "Defaults restored"
+    "Collapse the forestry information panel across all towers and worlds."
   ],
   [
     "AutoForestryDesignations.NewlyPlantedTip",

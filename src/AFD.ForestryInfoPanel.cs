@@ -7,6 +7,7 @@
 // intended to contain only original mod code/configuration; if MaFi Games material
 // is included by mistake, I intend to correct it promptly upon discovery or notice.
 using System;
+using Mafi.Core.Syncers;
 using System.Collections;
 using System.Collections.Generic;
 using Mafi;
@@ -141,16 +142,10 @@ namespace AutoForestryDesignations
 
             panel.Header.Add(refreshButton);
             panel.BodyAdd(contentCol);
-            var initialTower = getTower();
-            panel.Collapsed(initialTower != null
-                ? AutoForestryDesignation.GetTowerForestryInformationPanelCollapsed(initialTower)
-                : AutoForestryDesignationsMod.ForestryInformationPanelCollapsed);
+            panel.Collapsed(AutoForestryDesignationsMod.ForestryInformationPanelCollapsed);
+            panel.Observe(() => AutoForestryDesignationsMod.ForestryInformationPanelCollapsed).Do(b => panel.Collapsed(b));
             panel.Header.OnClick((ClickEvent evt) =>
-            {
-                var tower = getTower();
-                if (tower != null)
-                    AutoForestryDesignation.SetTowerForestryInformationPanelCollapsed(tower, panel.IsCollapsed);
-            });
+                AutoForestryDesignation.SetPreference(AfdSetting.ForestryInformationPanelCollapsed, panel.IsCollapsed));
             s_panels[key] = panel;
             return panel;
         }
@@ -162,7 +157,7 @@ namespace AutoForestryDesignations
             {
                 var tower = getTower();
                 if (tower != null)
-                    panel.Collapsed(AutoForestryDesignation.GetTowerForestryInformationPanelCollapsed(tower));
+                    panel.Collapsed(AutoForestryDesignationsMod.ForestryInformationPanelCollapsed);
             }
 
             if (s_refreshCallbacks.TryGetValue(key, out var cb))

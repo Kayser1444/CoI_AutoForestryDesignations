@@ -10,7 +10,7 @@
 
 Select a Forestry Tower and use **Create designations** to scan its area and fill eligible ground automatically. The integrated **Forestry Information** panel reports tree count, maturity, sustainable yield, and growth distribution, with interactive controls for highlighting trees and toggling harvest designations.
 
-All tower settings are persisted in the vanilla save file. The mod can be added to or removed from games at any time. 100% open source.
+Your save keeps world settings and individual tower overrides. The mod can be added to or removed from games at any time. 100% open source.
 
 ## ✨ Feature List
 
@@ -32,12 +32,14 @@ All tower settings are persisted in the vanilla save file. The mod can be added 
 
 *Automatic designation scanning and placement across eligible tiles in the Forestry Tower area.*
 
-Scan the selected Forestry Tower's area and place forestry designations automatically on eligible tiles. The scan respects configurable per-tower placement options:
+Click **Create designations** to fill eligible ground and keep existing terrain orders. **Shift-click** to replace mining, dumping or leveling orders for this scan only. All other filters still apply.
 
-- 🍃 **Fertile tiles only** — Place designations only where the ground supports tree growth.
-- 🚚 **Reachable tiles only** — Skip candidate tiles that vehicles cannot reach.
-- 🎯 **Target yield** — Set the desired sustainable wood production per in-game month. A scan adds eligible designations until the projected total reaches the target; ∞ means no target.
+- 🍃 **Fertile tiles only** — Keep this on for automatic planting. The tower needs the entire 4×4 plot to be fertile and free of obstructions.
+- 🚚 **Reachable tiles only** — Check every planting position and existing tree for all loaded planters and harvesters, even before you research or assign them. If a vehicle has no suitable stop at its normal distance, AFD checks again two tiles farther out with one extra tile of height tolerance.
+- 🎯 **Target yield** — Set the desired sustainable wood production per in-game month. A scan adds eligible designations until the projected total reaches the target. ∞ means no target.
 - 🗑️ **Clear designations** — Clear forestry designations instantly without affecting terrain designations.
+
+Changing the filters leaves your existing forest in place. If an older tower used a tile limit, check **Target yield** before creating new designations.
 
 ### 📊 Forestry Information panel
 
@@ -48,7 +50,7 @@ Scan the selected Forestry Tower's area and place forestry designations automati
 Inspect real-time forestry data for the tower's assigned area:
 
 - **Trees & capacity** — Live tree count versus the area's estimated maximum capacity.
-- **Maturity** — Average tree age relative to fully grown age.
+- **Maturity** — Average growth toward maturity and average tree age.
 - **Sustainable yield** — Estimated monthly wood output for a fully planted and growing designation.
 - **Interactive growth distribution** — A bar chart split into growth brackets. Hover to highlight matching trees in the world; click to toggle their harvest designations.
 
@@ -83,42 +85,29 @@ Enable the default-on **Forestry vehicle optimizations** toggle in the world-lev
 
 *Truck pooling controls in the Forestry Tower inspector.*
 
-![image.png](/content-images/a32e5c6de86060d96a4862834955f583b5112a07140070e871374e8f0ccabf97/image.png)*Pooled trucks balanced across the tower's active Tree Harvesters.*
+![image.png](/content-images/a32e5c6de86060d96a4862834955f583b5112a07140070e871374e8f0ccabf97/image.png)
+
+*Pooled trucks balanced across the tower's active Tree Harvesters.*
 
 Enable **Truck pooling** to manage trucks at the tower level. Trucks assigned to the Forestry Tower are pooled and automatically distributed to active Tree Harvesters based on capacity and physical footprint. With KPIE 0.10.4 or newer, Foragers, Miners, Fishermen, and Fishing Boats are excluded from the cargo truck pool. Haulers and Cart Haulers can still join the pool. Pausing, unpausing, or changing the harvester setup dynamically rebalances allocations.
 
 ### ⚙️ Additional settings
 
-![image.png](/content-images/01947ee4e2249fd9281945cc4c9594a6d67b23b288547503237a5d7c903ab668/image.png)*Configure world-wide behavior, tower defaults, and interface preferences in AFD's Mod Settings.*
+![image.png](/content-images/01947ee4e2249fd9281945cc4c9594a6d67b23b288547503237a5d7c903ab668/image.png)
 
-Open the AFD tab in the Mod Settings window for controls that are not available from an individual Forestry Tower:
+*Configure world-wide behavior, tower defaults, and interface preferences in AFD's Mod Settings.*
 
-Settings are grouped in the same order as the Mod Settings tab:
+Open **Mod Settings** and select AFD.
 
-#### Tower settings defaults
+- **Player preferences** remembers whether the forestry designations and information panels start collapsed. Clicking either panel header updates that preference across towers and worlds.
+- **World settings** controls the current save. Towers inherit the planting filters, target yield and truck pooling settings until you override them in the inspector. Use the reset arrow beside an override to follow the world again. **Forestry vehicle optimizations** applies to the whole world.
+- **New world defaults** sets the starting values for future games. Use **Save as new world defaults** on the world tab to copy your current settings.
 
-- **Fertile tiles only** — Place designations only where the ground is valid for tree planting.
-- **Avoid flat tiles** — Use uneven, rough tiles so flat ground remains available for buildings.
-- **Reachable tiles only** — Skip designation tiles that vehicle pathability cannot reach from the tower area.
-- **Truck pooling** — Virtually pool and balance assigned trucks across the tower's active Tree Harvesters.
-- **Target yield** — Set sustainable wood production per in-game month; ∞ means no target.
+Reset an individual setting with its arrow, or choose **Reset this tab** and confirm. World settings reset to your new world defaults. Player preferences and new world defaults reset to the original values.
 
-Use **Save as config** in the settings footer to make these values the defaults for all new games. AFD keeps these defaults in the game's ModConfigs folder so mod updates preserve them.
+**Avoid flat tiles** leaves level land available for building. **Avoid tiles with trees** skips plots that already contain trees. **Mark harvest-ready trees** selects trees that meet the tower's harvest threshold. Those marks remain if you later remove the designation, move the tower area or pause the tower.
 
-#### Tower panels defaults
-
-- **Forestry panel collapsed** — Set whether the Forestry designations panel starts collapsed when a tower inspector is opened.
-- **Info panel collapsed** — Set whether the Forestry information panel starts collapsed when a tower inspector is opened.
-
-#### Designation behaviors
-
-- **Override terrain designations** — Allow forestry designations to replace existing mining, dumping, or leveling designations. Disabled by default.
-- **Avoid tiles with trees** — Skip tiles that already contain a tree when creating designations. Useful to create planting-only designations.
-- **Mark harvest-ready trees** — After creating designations, automatically mark trees that meet the tower's harvest threshold for harvesting. Trees will be marked for harvest even if the designation is subsequently removed, area changed, or tower paused.
-
-#### Optimizations
-
-- **Forestry vehicle optimizations** — Keep assigned planters and harvesters in the field, proactively position them for expected work, and avoid returning to the tower merely to wait.
+AFD stores player preferences and new world defaults in PlayerPrefs. It imports supported settings from the old ModConfigs file automatically. On a later launch, it removes the file once it has verified the import and checked that the file is unchanged.
 
 ---
 

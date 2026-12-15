@@ -317,9 +317,6 @@ namespace AutoForestryDesignations
         {
             try
             {
-                if (!s_settingsLoadAttempted)
-                    LoadSettingsFromJson();
-
                 LogDebug("InspectorCtorPostfix called");
 
                 if (!(__instance is BaseInspector<ForestryTower> forestryInspector))

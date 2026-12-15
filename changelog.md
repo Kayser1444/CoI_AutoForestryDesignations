@@ -1,5 +1,13 @@
 v0.5.2 [unreleased]
 
+- Split player preferences, current world settings and new world defaults into three tabs with per-setting resets and confirmed tab resets.
+- Inherit world defaults per tower and retain explicit overrides until reset. Keep truck assignments and pending orders in the save. Diagnostic verbosity persists via the console.
+- Shift-click Create designations to replace terrain orders for one run. Retire the old override switch, batch size, pathability square and legacy tile limits.
+- Check every plantable position and existing tree against all loaded planter and harvester profiles. Apply vanilla’s single retry at the wider radius and height tolerance when the first attempt fails. Leave unreachable gaps empty.
+- Existing designations stay in place. Legacy maximum-tile values are ignored when scanning. Check the monthly yield target before regenerating a forest.
+- The one-argument CreateDesignationsForTower call preserves terrain orders. The new bool overload lets a caller opt into replacement per scan.
+- Keep the two existing save container keys for compatibility. Store personal preferences and new world overrides with PlayerPrefs. Import supported settings from ModConfigs/AFDsettings.json and verify them on a later launch before deleting the unchanged file.
+
 v0.5.1 [released]
 
 - Add the optional truck pool eligibility API. KPIE 0.10.4 uses it to exclude Fishermen and Fishing Boats alongside Foragers and Miners. Haulers and Cart Haulers remain eligible. The original Forager and Miner exclusions also apply when paired with older KPIE versions.

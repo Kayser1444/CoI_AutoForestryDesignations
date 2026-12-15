@@ -29,7 +29,7 @@
   ],
   [
     "AutoForestryDesignations.CreateDesignationsBtnTip",
-    "Escanea el área de la torre y coloca designaciones forestales."
+    "Crea designaciones forestales en el área de la torre. Mantén pulsada Mayús al hacer clic para reemplazar las designaciones de terreno existentes solo en este escaneo. Los demás filtros siguen activos."
   ],
   [
     "AutoForestryDesignations.ClearDesignationsBtnTip",
@@ -61,15 +61,7 @@
   ],
   [
     "AutoForestryDesignations.OnlyReachableTilesTip",
-    "Cuando está activado, omite las casillas de designación que no sean accesibles por la navegación de vehículos desde el área de la torre."
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsLabel",
-    "Sobrescribir designaciones del terreno"
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsTip",
-    "Permite que las designaciones forestales reemplacen las designaciones de terreno existentes, incluidas las de extracción, vertido o nivelación. Desactivado por defecto."
+    "Comprueba que todos los modelos cargados de plantadoras y cosechadoras de árboles puedan llegar desde la torre a cada punto apto para plantar, incluso los modelos aún sin investigar."
   ],
   [
     "AutoForestryDesignations.AvoidFlatTilesLabel",
@@ -86,18 +78,6 @@
   [
     "AutoForestryDesignations.TargetYieldTip",
     "Producción sostenible de madera por mes de juego. 0 = sin objetivo (∞)."
-  ],
-  [
-    "AutoForestryDesignations.TargetYieldLegacyTipFmt",
-    "Límite máximo de designaciones heredado conservado: {0}."
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesLabel",
-    "Número máximo de designaciones"
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesTip",
-    "Número máximo de casillas de designación a colocar por ejecución. 0 = sin límite (∞)."
   ],
   [
     "AutoForestryDesignations.TruckPoolingLabel",
@@ -208,36 +188,48 @@
     "Pasa el cursor para resaltar los árboles de esta etapa.\nHaz clic para marcarlos o desmarcarlos para cosecha."
   ],
   [
+    "AutoForestryDesignations.PlayerPreferences",
+    "Preferencias del jugador"
+  ],
+  [
+    "AutoForestryDesignations.WorldSettings",
+    "Ajustes del mundo"
+  ],
+  [
+    "AutoForestryDesignations.NewWorldDefaults",
+    "Valores predeterminados para mundos nuevos"
+  ],
+  [
+    "AutoForestryDesignations.ResetValue",
+    "Restablecer a"
+  ],
+  [
+    "AutoForestryDesignations.InheritWorld",
+    "Usar el ajuste del mundo"
+  ],
+  [
+    "AutoForestryDesignations.ResetPage",
+    "Restablecer esta pestaña"
+  ],
+  [
+    "AutoForestryDesignations.ConfirmReset",
+    "Confirmar restablecimiento"
+  ],
+  [
+    "AutoForestryDesignations.CancelReset",
+    "Cancelar"
+  ],
+  [
+    "AutoForestryDesignations.SaveDefaults",
+    "Guardar como valores predeterminados para mundos nuevos"
+  ],
+  [
+    "AutoForestryDesignations.DefaultsSaved",
+    "Se han guardado los valores predeterminados para mundos nuevos."
+  ],
+  [
     "AutoForestryDesignations.SettingsModName",
     "Designaciones forestales automáticas"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabDefaults",
-    "Valores predeterminados"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabGameSettings",
-    "Ajustes del juego"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingForestryTowerDefaults",
-    "Valores predeterminados de la configuración de la torre"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingDesignationDefaults",
-    "Comportamientos de designación"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingScanPerformance",
-    "Rendimiento de escaneo"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingPanelDefaults",
-    "Valores predeterminados de los paneles de la torre"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingOptimizations",
-    "Optimizaciones"
   ],
   [
     "AutoForestryDesignations.SettingsAvoidTilesWithTreesLabel",
@@ -256,20 +248,12 @@
     "Después de crear designaciones, marque automáticamente los árboles que cumplan con el umbral de cosecha de la torre para la cosecha."
   ],
   [
-    "AutoForestryDesignations.SettingsBatchSizeLabel",
-    "Tamaño de lote"
-  ],
-  [
-    "AutoForestryDesignations.SettingsBatchSizeTip",
-    "Número de designaciones colocadas por fotograma. Menor = más respuesta; mayor = escaneos más rápidos. Limitado a 1-200."
-  ],
-  [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedLabel",
     "Panel forestal contraído"
   ],
   [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedTip",
-    "Estado contraído predeterminado del panel de designaciones forestales al abrir el inspector de una torre."
+    "Contrae el panel de designaciones forestales en todas las torres de todos los mundos."
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedLabel",
@@ -277,35 +261,7 @@
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedTip",
-    "Estado contraído predeterminado del panel de información forestal al abrir el inspector de una torre."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobal",
-    "Guardar como config"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobalTooltip",
-    "Guarda estos ajustes en AFDsettings.json. Se usarán como valores predeterminados para todas las partidas nuevas."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSavedToFile",
-    "Guardado en AFDsettings.json."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveFailed",
-    "Error al guardar - revisa el registro"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaults",
-    "Restablecer predeterminados"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaultsTooltip",
-    "Restablece todos los valores predeterminados de designación y panel a sus valores integrados. (No los guarda automáticamente como config.)"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoredDefaults",
-    "Predeterminados restaurados"
+    "Contrae el panel de información forestal en todas las torres de todos los mundos."
   ],
   [
     "AutoForestryDesignations.NewlyPlantedTip",

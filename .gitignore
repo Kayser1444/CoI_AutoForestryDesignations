@@ -40,3 +40,7 @@ project.assets.json
 project.nuget.cache
 *.nuget.g.props
 *.nuget.g.targets
+
+# Native in-game translation reference exports
+/translations/source.json
+/translations/template.json

@@ -12,6 +12,8 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using CoI.AutoHelpers.Persistence;
+using CoI.AutoHelpers.Preferences;
+using Mafi.Core.Mods;
 using Mafi.Collections;
 using Mafi.Core;
 using Mafi.Serialization;
@@ -22,27 +24,37 @@ namespace AutoForestryDesignations
     {
         internal const string TowerSettingsConfigKey = "afdTowerSettingsStateJson";
 
-        private const int TowerSettingsConfigSchemaVersion = 3;
+        private const int TowerSettingsConfigSchemaVersion = 4;
 
-        internal static void LoadTowerSettingsFromJsonStore(IModStateJsonStore store)
+        internal static void LoadTowerSettingsFromJsonStore(IModStateJsonStore store, ModJsonConfig config,
+            string gameDataRoot, bool gameWasLoaded)
         {
-            string json = store.LoadJson();
-            if (string.IsNullOrWhiteSpace(json))
+            s_towerSettingsByEntityId.Clear();
+            TowerTruckAssignments.ClearAll();
+            Dict<string, object>? world = null;
+            bool existingWorld = gameWasLoaded && !config.LoadedVersion.IsEmpty;
+            if (gameWasLoaded)
             {
-                return;
-            }
-
-            try
-            {
-                if (TryApplyTowerSettingsStateJson(json, out int loadedCount))
+                try
                 {
-                    LogInfo($"Persistence: loaded {loadedCount} tower setting record(s) from {store.StorageKind}.");
+                    if (new JsonParser().Parse(new StringReader(store.LoadJson())) is Dict<string, object> root
+                        && TryGetInt(root, "schemaVersion", out int schema) && schema >= 1 && schema <= TowerSettingsConfigSchemaVersion)
+                    {
+                        if (root.TryGetValue("worldSettings", out object raw)) world = raw as Dict<string, object>;
+                        // Older saves can predate version tracking. A freshly added mod has
+                        // the empty schema-4 container, even in an established world.
+                        if (schema < TowerSettingsConfigSchemaVersion || world?.Count > 0) existingWorld = true;
+                        if (root.TryGetValue("towerSettings", out object towers) && towers is object[] entries && entries.Length > 0)
+                        {
+                            existingWorld = true;
+                            RestoreTowers(entries);
+                        }
+                    }
+                    else s_log.Warning("Unsupported tower settings schema.");
                 }
+                catch (Exception ex) { s_log.Warning($"Cannot read tower settings: {ex.Message}"); }
             }
-            catch (Exception ex)
-            {
-                s_log.Warning($"Persistence: failed to load tower settings from {store.StorageKind}: {ex.Message}");
-            }
+            InitializePreferences(config, gameDataRoot, existingWorld, world);
         }
 
         internal static void SaveTowerSettingsToJsonStore(IModStateJsonStore store)
@@ -69,32 +81,16 @@ namespace AutoForestryDesignations
             var sb = new StringBuilder();
             sb.Append("{\"schemaVersion\":");
             sb.Append(TowerSettingsConfigSchemaVersion.ToString(CultureInfo.InvariantCulture));
-            sb.Append(",\"worldSettings\":{\"onlyFertileTiles\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.OnlyFertileTiles);
-            sb.Append(",\"avoidTilesWithTrees\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.AvoidTilesWithTrees);
-            sb.Append(",\"overrideTerrainDesignations\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.OverrideTerrainDesignations);
-            sb.Append(",\"avoidFlatTiles\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.AvoidFlatTiles);
-            sb.Append(",\"onlyReachableTiles\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.OnlyReachableTiles);
-            sb.Append(",\"targetYield\":");
-            sb.Append(AutoForestryDesignationsMod.TargetYield.ToString(CultureInfo.InvariantCulture));
-            sb.Append(",\"maxTiles\":");
-            sb.Append(AutoForestryDesignationsMod.MaxTiles.ToString(CultureInfo.InvariantCulture));
-            sb.Append(",\"markHarvestReadyForHarvest\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.MarkHarvestReadyForHarvest);
-            sb.Append(",\"forestryDesignationsPanelCollapsed\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.ForestryDesignationsPanelCollapsed);
-            sb.Append(",\"forestryInformationPanelCollapsed\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.ForestryInformationPanelCollapsed);
-            sb.Append(",\"truckPoolingEnabled\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.TruckPoolingEnabled);
-            sb.Append(",\"forestryVehicleOptimizations\":");
-            AppendJsonBool(sb, AutoForestryDesignationsMod.ForestryVehicleOptimizations);
-            sb.Append('}');
-            sb.Append(",\"towerSettings\":[");
+            sb.Append(",\"worldSettings\":{");
+            bool firstSetting = true;
+            foreach (var setting in AfdSetting.All)
+            {
+                if (setting.Player) continue;
+                if (!firstSetting) sb.Append(',');
+                firstSetting = false;
+                AppendSetting(sb, setting, setting.Current());
+            }
+            sb.Append("},\"towerSettings\":[");
 
             // Combine entity IDs from tower settings overrides and truck assignments
             var allTowerIds = new HashSet<EntityId>(s_towerSettingsByEntityId.Keys);
@@ -111,11 +107,10 @@ namespace AutoForestryDesignations
                     continue;
                 }
 
-                s_towerSettingsByEntityId.TryGetValue(entityId, out var settingsOrNull);
-                AFDTowerSettings settings = settingsOrNull ?? AFDTowerSettings.FromGlobalDefaults();
+                s_towerSettingsByEntityId.TryGetValue(entityId, out var settings);
                 List<EntityId> truckIds = TowerTruckAssignments.GetTruckIdsForTower(entityId);
 
-                if (settings.MatchesGlobalDefaults() && truckIds.Count == 0)
+                if (settings == null && truckIds.Count == 0)
                 {
                     continue;
                 }
@@ -129,16 +124,12 @@ namespace AutoForestryDesignations
                 savedCount++;
                 sb.Append("{\"entityId\":");
                 sb.Append(entityId.Value.ToString(CultureInfo.InvariantCulture));
-                AppendBoolOverride(sb, "onlyFertileTiles", settings.OnlyFertileTiles, AutoForestryDesignationsMod.OnlyFertileTiles);
-                AppendBoolOverride(sb, "avoidTilesWithTrees", settings.AvoidTilesWithTrees, AutoForestryDesignationsMod.AvoidTilesWithTrees);
-                AppendBoolOverride(sb, "avoidFlatTiles", settings.AvoidFlatTiles, AutoForestryDesignationsMod.AvoidFlatTiles);
-                AppendBoolOverride(sb, "onlyReachableTiles", settings.OnlyReachableTiles, AutoForestryDesignationsMod.OnlyReachableTiles);
-                AppendIntOverride(sb, "targetYield", settings.TargetYield, AutoForestryDesignationsMod.TargetYield);
-                AppendIntOverride(sb, "maxTiles", settings.MaxTiles, AutoForestryDesignationsMod.MaxTiles);
-                AppendBoolOverride(sb, "markHarvestReadyForHarvest", settings.MarkHarvestReadyForHarvest, AutoForestryDesignationsMod.MarkHarvestReadyForHarvest);
-                AppendBoolOverride(sb, "forestryDesignationsPanelCollapsed", settings.ForestryDesignationsPanelCollapsed, AutoForestryDesignationsMod.ForestryDesignationsPanelCollapsed);
-                AppendBoolOverride(sb, "forestryInformationPanelCollapsed", settings.ForestryInformationPanelCollapsed, AutoForestryDesignationsMod.ForestryInformationPanelCollapsed);
-                AppendBoolOverride(sb, "truckPoolingEnabled", settings.TruckPoolingEnabled, AutoForestryDesignationsMod.TruckPoolingEnabled);
+                if (settings != null)
+                    foreach (var item in settings)
+                    {
+                        sb.Append(',');
+                        AppendSetting(sb, item.Key, item.Value);
+                    }
 
                 if (truckIds.Count > 0)
                 {
@@ -160,66 +151,8 @@ namespace AutoForestryDesignations
             return sb.ToString();
         }
 
-        private static bool TryApplyTowerSettingsStateJson(string json, out int loadedCount)
+        private static void RestoreTowers(object[] entries)
         {
-            loadedCount = 0;
-            object parsed = new JsonParser().Parse(new StringReader(json));
-            if (!(parsed is Dict<string, object> root))
-            {
-                return false;
-            }
-
-            if (!TryGetInt(root, "schemaVersion", out int schemaVersion)
-                || (schemaVersion != 1 && schemaVersion != 2 && schemaVersion != TowerSettingsConfigSchemaVersion))
-            {
-                s_log.Warning($"Persistence: unsupported tower settings schema version '{schemaVersion}'.");
-                return false;
-            }
-
-            if (root.TryGetValue("worldSettings", out object rawWorldSettings)
-                && rawWorldSettings is Dict<string, object> worldSettings)
-            {
-                if (TryGetBool(worldSettings, "onlyFertileTiles", out bool onlyFertileTiles))
-                    AutoForestryDesignationsMod.SetOnlyFertileTiles(onlyFertileTiles);
-                if (TryGetBool(worldSettings, "avoidTilesWithTrees", out bool avoidTilesWithTrees))
-                    AutoForestryDesignationsMod.SetAvoidTilesWithTrees(avoidTilesWithTrees);
-                if (TryGetBool(worldSettings, "overrideTerrainDesignations", out bool overrideTerrainDesignations))
-                    AutoForestryDesignationsMod.SetOverrideTerrainDesignations(overrideTerrainDesignations);
-                else if (TryGetBool(worldSettings, "avoidMiningDesignations", out bool legacyAvoidMiningDesignations))
-                    AutoForestryDesignationsMod.SetOverrideTerrainDesignations(!legacyAvoidMiningDesignations);
-                if (TryGetBool(worldSettings, "avoidFlatTiles", out bool avoidFlatTiles))
-                    AutoForestryDesignationsMod.SetAvoidFlatTiles(avoidFlatTiles);
-                if (TryGetBool(worldSettings, "onlyReachableTiles", out bool onlyReachableTiles))
-                    AutoForestryDesignationsMod.SetOnlyReachableTiles(onlyReachableTiles);
-                bool hasLegacyMaxTiles = TryGetInt(worldSettings, "maxTiles", out int maxTiles);
-                if (hasLegacyMaxTiles)
-                    AutoForestryDesignationsMod.SetMaxTiles(maxTiles);
-                if (TryGetInt(worldSettings, "targetYield", out int targetYield))
-                {
-                    bool preserveLegacyMaxTiles = targetYield == 0 && hasLegacyMaxTiles && maxTiles > 0;
-                    AutoForestryDesignationsMod.LoadTargetYield(targetYield, preserveLegacyMaxTiles);
-                }
-                if (TryGetBool(worldSettings, "markHarvestReadyForHarvest", out bool markHarvestReadyForHarvest))
-                    AutoForestryDesignationsMod.SetMarkHarvestReadyForHarvest(markHarvestReadyForHarvest);
-                if (TryGetBool(worldSettings, "forestryDesignationsPanelCollapsed", out bool forestryDesignationsPanelCollapsed))
-                    AutoForestryDesignationsMod.SetForestryDesignationsPanelCollapsed(forestryDesignationsPanelCollapsed);
-                if (TryGetBool(worldSettings, "forestryInformationPanelCollapsed", out bool forestryInformationPanelCollapsed))
-                    AutoForestryDesignationsMod.SetForestryInformationPanelCollapsed(forestryInformationPanelCollapsed);
-                if (TryGetBool(worldSettings, "truckPoolingEnabled", out bool truckPoolingEnabled))
-                    AutoForestryDesignationsMod.SetTruckPoolingEnabled(truckPoolingEnabled);
-                if (TryGetBool(worldSettings, "forestryVehicleOptimizations", out bool forestryVehicleOptimizations))
-                    AutoForestryDesignationsMod.SetForestryVehicleOptimizations(forestryVehicleOptimizations);
-            }
-
-            if (!root.TryGetValue("towerSettings", out object rawEntries)
-                || !(rawEntries is object[] entries))
-            {
-                return false;
-            }
-
-            s_towerSettingsByEntityId.Clear();
-            TowerTruckAssignments.ClearAll();
-
             foreach (object rawEntry in entries)
             {
                 if (!(rawEntry is Dict<string, object> entry)
@@ -230,27 +163,12 @@ namespace AutoForestryDesignations
                 }
 
                 EntityId towerId = new EntityId(entityIdValue);
-                var settings = AFDTowerSettings.FromGlobalDefaults();
-                if (TryGetBool(entry, "onlyFertileTiles", out bool onlyFertileTiles))
-                    settings.SetOnlyFertileTiles(onlyFertileTiles);
-                if (TryGetBool(entry, "avoidTilesWithTrees", out bool avoidTilesWithTrees))
-                    settings.SetAvoidTilesWithTrees(avoidTilesWithTrees);
-                if (TryGetBool(entry, "avoidFlatTiles", out bool avoidFlatTiles))
-                    settings.SetAvoidFlatTiles(avoidFlatTiles);
-                if (TryGetBool(entry, "onlyReachableTiles", out bool onlyReachableTiles))
-                    settings.SetOnlyReachableTiles(onlyReachableTiles);
-                if (TryGetInt(entry, "maxTiles", out int maxTiles))
-                    settings.SetMaxTiles(maxTiles);
-                if (TryGetInt(entry, "targetYield", out int targetYield))
-                    settings.SetTargetYield(targetYield);
-                if (TryGetBool(entry, "markHarvestReadyForHarvest", out bool markHarvestReadyForHarvest))
-                    settings.SetMarkHarvestReadyForHarvest(markHarvestReadyForHarvest);
-                if (TryGetBool(entry, "forestryDesignationsPanelCollapsed", out bool forestryDesignationsPanelCollapsed))
-                    settings.SetForestryDesignationsPanelCollapsed(forestryDesignationsPanelCollapsed);
-                if (TryGetBool(entry, "forestryInformationPanelCollapsed", out bool forestryInformationPanelCollapsed))
-                    settings.SetForestryInformationPanelCollapsed(forestryInformationPanelCollapsed);
-                if (TryGetBool(entry, "truckPoolingEnabled", out bool truckPoolingEnabled))
-                    settings.SetTruckPoolingEnabled(truckPoolingEnabled);
+                var settings = new Dictionary<AfdSetting, object>();
+                foreach (var setting in AfdSetting.All)
+                    if (setting.Tower && entry.TryGetValue(setting.Key, out object raw)
+                        && PreferenceStore.Normalize(raw, setting.Factory) is object value && setting.Valid(value))
+                        settings.Add(setting, value);
+                if (settings.Count > 0) s_towerSettingsByEntityId[towerId] = settings;
 
                 if (entry.TryGetValue("assignedTruckIds", out object rawTrucks) && rawTrucks is object[] truckArray)
                 {
@@ -275,58 +193,14 @@ namespace AutoForestryDesignations
                         TowerTruckAssignments.SetTruckIdsForTower(towerId, truckIds);
                     }
                 }
-
-                if (!settings.MatchesGlobalDefaults())
-                {
-                    s_towerSettingsByEntityId[towerId] = settings;
-                    loadedCount++;
-                }
             }
-
-            return true;
         }
 
-        private static void AppendBoolOverride(StringBuilder sb, string name, bool value, bool defaultValue)
+        private static void AppendSetting(StringBuilder sb, AfdSetting setting, object value)
         {
-            if (value == defaultValue)
-            {
-                return;
-            }
-
-            sb.Append(",\"");
-            sb.Append(name);
-            sb.Append("\":");
-            AppendJsonBool(sb, value);
-        }
-
-        private static void AppendIntOverride(StringBuilder sb, string name, int value, int defaultValue)
-        {
-            if (value == defaultValue)
-            {
-                return;
-            }
-
-            sb.Append(",\"");
-            sb.Append(name);
-            sb.Append("\":");
-            sb.Append(value.ToString(CultureInfo.InvariantCulture));
-        }
-
-        private static void AppendJsonBool(StringBuilder sb, bool value)
-        {
-            sb.Append(value ? "true" : "false");
-        }
-
-        private static bool TryGetBool(Dict<string, object> dict, string key, out bool value)
-        {
-            value = false;
-            if (dict.TryGetValue(key, out object rawValue) && rawValue is bool boolValue)
-            {
-                value = boolValue;
-                return true;
-            }
-
-            return false;
+            sb.Append('"').Append(setting.Key).Append("\":");
+            if (value is bool enabled) sb.Append(enabled ? "true" : "false");
+            else sb.Append(((int)value).ToString(CultureInfo.InvariantCulture));
         }
 
         private static bool TryGetInt(Dict<string, object> dict, string key, out int value)

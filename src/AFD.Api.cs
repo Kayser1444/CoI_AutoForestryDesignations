@@ -46,13 +46,17 @@ namespace AutoForestryDesignations
         /// Scans the given tower's area and creates forestry designations.
         /// </summary>
         public static void CreateDesignationsForTower(IAreaManagingTower tower)
+            => CreateDesignationsForTower(tower, overrideTerrainDesignations: false);
+
+        /// <summary>Optionally replace terrain designations for this scan only.</summary>
+        public static void CreateDesignationsForTower(IAreaManagingTower tower, bool overrideTerrainDesignations)
         {
             if (tower == null)
             {
                 AutoForestryDesignation.s_log.Warning("API: CreateDesignationsForTower called with null tower.");
                 return;
             }
-            AutoForestryDesignation.CreateDesignationsForTower(tower);
+            AutoForestryDesignation.CreateDesignationsForTower(tower, overrideTerrainDesignations);
         }
 
         /// <summary>

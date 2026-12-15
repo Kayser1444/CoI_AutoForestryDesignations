@@ -29,7 +29,7 @@
   ],
   [
     "AutoForestryDesignations.CreateDesignationsBtnTip",
-    "Сканирует область вышки и размечает область лесопосадок."
+    "Создаёт разметку лесопосадок в зоне вышки. Удерживайте Shift при щелчке, чтобы заменить существующую разметку местности только при этом сканировании. Все остальные фильтры остаются в силе."
   ],
   [
     "AutoForestryDesignations.ClearDesignationsBtnTip",
@@ -61,15 +61,7 @@
   ],
   [
     "AutoForestryDesignations.OnlyReachableTilesTip",
-    "При включении этой функции, пропускать клетки разметки, которые недостижимы для техники в области вышки."
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsLabel",
-    "Переопределять обозначения местности"
-  ],
-  [
-    "AutoForestryDesignations.OverrideTerrainDesignationsTip",
-    "Разрешить лесным обозначениям заменять существующие обозначения местности, включая добычу, отсыпку и выравнивание. По умолчанию выключено."
+    "Проверяет, могут ли все загруженные модели лесопосадочных машин и харвестеров добраться от вышки до каждого места посадки, включая ещё не исследованные модели."
   ],
   [
     "AutoForestryDesignations.AvoidFlatTilesLabel",
@@ -86,18 +78,6 @@
   [
     "AutoForestryDesignations.TargetYieldTip",
     "Целевая устойчивая добыча древесины за игровой месяц. 0 = без цели (∞)."
-  ],
-  [
-    "AutoForestryDesignations.TargetYieldLegacyTipFmt",
-    "Сохранённое устаревшее максимальное число назначений: {0}."
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesLabel",
-    "Максимальное число разметок"
-  ],
-  [
-    "AutoForestryDesignations.MaxTilesTip",
-    "Максимальное число клеток разметки за один запуск. 0 = без ограничения (∞)."
   ],
   [
     "AutoForestryDesignations.TruckPoolingLabel",
@@ -208,36 +188,48 @@
     "Наведите, чтобы подсветить деревья на этой стадии.\nНажмите, чтобы пометить или снять пометку для рубки."
   ],
   [
+    "AutoForestryDesignations.PlayerPreferences",
+    "Настройки игрока"
+  ],
+  [
+    "AutoForestryDesignations.WorldSettings",
+    "Настройки мира"
+  ],
+  [
+    "AutoForestryDesignations.NewWorldDefaults",
+    "Параметры новых миров"
+  ],
+  [
+    "AutoForestryDesignations.ResetValue",
+    "Сбросить до значения"
+  ],
+  [
+    "AutoForestryDesignations.InheritWorld",
+    "Использовать настройку мира"
+  ],
+  [
+    "AutoForestryDesignations.ResetPage",
+    "Сбросить настройки вкладки"
+  ],
+  [
+    "AutoForestryDesignations.ConfirmReset",
+    "Подтвердить сброс"
+  ],
+  [
+    "AutoForestryDesignations.CancelReset",
+    "Отмена"
+  ],
+  [
+    "AutoForestryDesignations.SaveDefaults",
+    "Сохранить для новых миров"
+  ],
+  [
+    "AutoForestryDesignations.DefaultsSaved",
+    "Параметры новых миров сохранены."
+  ],
+  [
     "AutoForestryDesignations.SettingsModName",
     "Автоматическая разметка лесопосадок"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabDefaults",
-    "По умолчанию"
-  ],
-  [
-    "AutoForestryDesignations.SettingsTabGameSettings",
-    "Игровые настройки"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingForestryTowerDefaults",
-    "Настройки башни по умолчанию"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingDesignationDefaults",
-    "Поведение обозначения"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingScanPerformance",
-    "Производительность сканирования"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingPanelDefaults",
-    "Панели башни по умолчанию"
-  ],
-  [
-    "AutoForestryDesignations.SettingsHeadingOptimizations",
-    "Оптимизации"
   ],
   [
     "AutoForestryDesignations.SettingsAvoidTilesWithTreesLabel",
@@ -256,20 +248,12 @@
     "После создания обозначений автоматически отмечайте деревья, соответствующие порогу сбора урожая башни."
   ],
   [
-    "AutoForestryDesignations.SettingsBatchSizeLabel",
-    "Размер пакета"
-  ],
-  [
-    "AutoForestryDesignations.SettingsBatchSizeTip",
-    "Количество разметок, размещаемых за кадр. Меньше = отзывчивее; больше = быстрее сканирование. Ограничено 1-200."
-  ],
-  [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedLabel",
     "Панель лесопосадок свёрнута"
   ],
   [
     "AutoForestryDesignations.SettingsForestryPanelCollapsedTip",
-    "Состояние свёртывания панели разметки лесопосадок по умолчанию, при открытии интерфейса вышки."
+    "Свернуть панель «Разметка лесопосадок» для всех вышек во всех мирах."
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedLabel",
@@ -277,35 +261,7 @@
   ],
   [
     "AutoForestryDesignations.SettingsInfoPanelCollapsedTip",
-    "Состояние свёртывания информационной панели лесного хозяйства по умолчанию, при открытии интерфейса вышки."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobal",
-    "Сохранить как конфиг"
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveAsGlobalTooltip",
-    "Сохраняет эти настройки в «AFDsettings.json». Они будут использоваться как значения по умолчанию для всех новых игр."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSavedToFile",
-    "Сохранено в «AFDsettings.json»."
-  ],
-  [
-    "AutoForestryDesignations.SettingsSaveFailed",
-    "Не удалось сохранить — проверьте журнал"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaults",
-    "Сбросить по умолчанию"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoreDefaultsTooltip",
-    "Сбрасывает все значения разметки и панелей к встроенным значениям.<br>(Не сохраняет их автоматически как конфиг)"
-  ],
-  [
-    "AutoForestryDesignations.SettingsRestoredDefaults",
-    "Значения по умолчанию восстановлены"
+    "Свернуть панель «Информация о лесном хозяйстве» для всех вышек во всех мирах."
   ],
   [
     "AutoForestryDesignations.NewlyPlantedTip",
