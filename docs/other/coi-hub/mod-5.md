@@ -2,11 +2,7 @@
 
 # 🌲 Automatic Forestry Designations
 
-> **Why is the code analysis red?**
->
-> To handle the transition to Update 4.3 gracefully, the mod temporarily ships with a loader DLL that selects the compatible mod DLL based on the installed version of the base game.
-
-*Forestry for Professional Captains*
+***Forestry for Lazy Captains***
 
 ## Overview
 
@@ -15,8 +11,6 @@
 Select a Forestry Tower and use **Create designations** to scan its area and fill eligible ground automatically. The integrated **Forestry Information** panel reports tree count, maturity, sustainable yield, and growth distribution, with interactive controls for highlighting trees and toggling harvest designations.
 
 All tower settings are persisted in the vanilla save file. The mod can be added to or removed from games at any time. 100% open source.
-
-For automated mining designations, see [Automatic Terrain Designations](https://coigame.com/Mod/4/Kaysers-Automatic-Terrain-Designations).
 
 ## ✨ Feature List
 
@@ -91,7 +85,7 @@ Enable the default-on **Forestry vehicle optimizations** toggle in the world-lev
 
 ![image.png](/content-images/a32e5c6de86060d96a4862834955f583b5112a07140070e871374e8f0ccabf97/image.png)*Pooled trucks balanced across the tower's active Tree Harvesters.*
 
-Enable **Truck pooling** to manage trucks at the tower level. Trucks assigned to the Forestry Tower are pooled and automatically distributed to active Tree Harvesters based on capacity and physical footprint. KPIE Foragers and Miners keep their specialist tower jobs and are excluded from cargo truck pools. Pausing, unpausing, or changing the harvester setup dynamically rebalances allocations.
+Enable **Truck pooling** to manage trucks at the tower level. Trucks assigned to the Forestry Tower are pooled and automatically distributed to active Tree Harvesters based on capacity and physical footprint. With KPIE 0.10.4 or newer, Foragers, Miners, Fishermen, and Fishing Boats are excluded from the cargo truck pool. Haulers and Cart Haulers can still join the pool. Pausing, unpausing, or changing the harvester setup dynamically rebalances allocations.
 
 ### ⚙️ Additional settings
 
@@ -109,7 +103,7 @@ Settings are grouped in the same order as the Mod Settings tab:
 - **Truck pooling** — Virtually pool and balance assigned trucks across the tower's active Tree Harvesters.
 - **Target yield** — Set sustainable wood production per in-game month; ∞ means no target.
 
-Use **Save as config** in the settings footer to make these values the defaults for all new games.
+Use **Save as config** in the settings footer to make these values the defaults for all new games. AFD keeps these defaults in the game's ModConfigs folder so mod updates preserve them.
 
 #### Tower panels defaults
 
