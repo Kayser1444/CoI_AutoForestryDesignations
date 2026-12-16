@@ -107,6 +107,12 @@ Reset an individual setting with its arrow, or choose **Reset this tab** and con
 
 **Avoid flat tiles** leaves level land available for building. **Avoid tiles with trees** skips plots that already contain trees. **Mark harvest-ready trees** selects trees that meet the tower's harvest threshold. Those marks remain if you later remove the designation, move the tower area or pause the tower.
 
+**Sync via Steam Cloud** is on by default under **Player preferences**. When Steam Cloud is enabled for Captain of Industry, AFD syncs player preferences and new world defaults across PCs on the same Steam account. Tower overrides, vehicle orders and current world settings stay in the save. Diagnostic logging stays local.
+
+Each setting uses the most recent change, including resets. If you play offline, your changes stay on this PC until you load a world online. Let Steam finish syncing before switching PCs. You can turn sync off separately for each mod on each PC. Turning it back on takes effect the next time you load a world.
+
+BDT and AFD share one Cloud file. If you reach the file limit, Steam may leave an older save on your PC only.
+
 AFD stores player preferences and new world defaults in PlayerPrefs. It imports supported settings from the old ModConfigs file automatically. On a later launch, it removes the file once it has verified the import and checked that the file is unchanged.
 
 ---

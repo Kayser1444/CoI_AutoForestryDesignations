@@ -21,6 +21,12 @@ The mod also adds a live **Forestry information** panel to the tower inspector, 
 - 🏗️ **Vehicle enqueueing** - order vehicle construction directly from the forestry tower's assignment UI, automatically routed to the closest depot by driving distance. Ordered vehicles are pre-assigned and will automatically join the tower once completed.
 - 🔧 **Configurable defaults** - choose player preferences, world settings and new world defaults. Use the reset arrow on a tower to follow the world setting again.
 
+**Sync via Steam Cloud** is on by default under **Player preferences**. When Steam Cloud is enabled for Captain of Industry, AFD syncs player preferences and new world defaults across PCs on the same Steam account. Tower overrides, vehicle orders and current world settings stay in the save. Diagnostic logging stays local.
+
+Each setting uses the most recent change, including resets. If you play offline, your changes stay on this PC until you load a world online. Let Steam finish syncing before switching PCs. You can turn sync off separately for each mod on each PC. Turning it back on takes effect the next time you load a world.
+
+BDT and AFD share one Cloud file. If you reach the file limit, Steam may leave an older save on your PC only.
+
 The two panel preferences apply across worlds. **Save as new world defaults** copies your current world settings for future games. AFD imports supported settings from the previous ModConfigs file and removes it on a later launch after checking the migration.
 
 ## 📋 Notes

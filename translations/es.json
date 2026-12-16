@@ -188,6 +188,14 @@
     "Pasa el cursor para resaltar los árboles de esta etapa.\nHaz clic para marcarlos o desmarcarlos para cosecha."
   ],
   [
+    "AutoForestryDesignations.CloudSync",
+    "Sincronizar con Steam Cloud"
+  ],
+  [
+    "AutoForestryDesignations.CloudSyncTip",
+    "Sincroniza las preferencias del jugador y los valores predeterminados de mundos nuevos entre equipos. BDT y AFD comparten un archivo. Si se alcanza el límite de archivos, una partida antigua podría quedar solo en este equipo. Puedes desactivar la sincronización de este mod en este equipo. Si la reactivas, se aplicará al cargar un mundo."
+  ],
+  [
     "AutoForestryDesignations.PlayerPreferences",
     "Preferencias del jugador"
   ],

@@ -112,4 +112,6 @@ is included by mistake, I intend to correct it promptly upon discovery or notice
   </ItemGroup>
 
   <Import Project="external\CoI_AutoHelpers\build\CoI.Compatibility.targets" />
+  <Import Project="external\CoI_AutoHelpers\build\CoI.SteamCloud.targets" />
+  <Import Project="external\CoI_AutoHelpers\tools\SteamCloudPoc\Probe.targets" Condition="'$(Configuration)' == 'Debug' and '$(SteamCloudPoc)' == 'true'" />
 </Project>

@@ -94,11 +94,14 @@ internal sealed class AfdSetting
 public static partial class AutoForestryDesignation
 {
     private static PreferenceStore s_preferences = null!;
+    internal static bool CloudEnabled => s_preferences.CloudEnabled;
+    internal static void SetCloudEnabled(bool enabled) => s_preferences.SetCloudEnabled(enabled);
 
     private static void InitializePreferences(ModJsonConfig config, string gameDataRoot, bool existingWorld,
         Dict<string, object>? world)
     {
         s_preferences = PreferenceUi.ForPlayer(config.ModId);
+        SteamPreferences.Attach(s_preferences, localOnly: "diagnosticLevel");
         string path = ModSettingsFile.GetPath(gameDataRoot, config.ModId, "AFDsettings.json");
         var legacy = new Dict<string, object>();
         try

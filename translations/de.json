@@ -188,6 +188,14 @@
     "Darüberfahren, um Bäume in diesem Stadium hervorzuheben.\nKlicken, um sie zur Ernte zu markieren oder die Markierung zu entfernen."
   ],
   [
+    "AutoForestryDesignations.CloudSync",
+    "Über Steam Cloud synchronisieren"
+  ],
+  [
+    "AutoForestryDesignations.CloudSyncTip",
+    "Synchronisiert Spielereinstellungen und Vorgaben für neue Welten auf mehreren PCs. BDT und AFD teilen sich eine Datei. Am Dateilimit bleibt ein älterer Spielstand eventuell nur lokal erhalten. Hier kannst du die Synchronisierung für diese Mod auf diesem PC ausschalten. Nach dem Einschalten beginnt sie beim nächsten Laden einer Welt."
+  ],
+  [
     "AutoForestryDesignations.PlayerPreferences",
     "Spielereinstellungen"
   ],

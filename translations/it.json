@@ -188,6 +188,14 @@
     "Passa sopra per evidenziare gli alberi in questa fase.\nFai clic per marcarli o deselezionarli per la raccolta."
   ],
   [
+    "AutoForestryDesignations.CloudSync",
+    "Sincronizza con Steam Cloud"
+  ],
+  [
+    "AutoForestryDesignations.CloudSyncTip",
+    "Sincronizza le preferenze del giocatore e i valori predefiniti dei nuovi mondi tra PC. BDT e AFD condividono un file. Al limite di file, un vecchio salvataggio potrebbe restare solo in locale. Puoi disattivare la sincronizzazione per questa mod su questo PC. Se la riattivi, riprenderà al prossimo caricamento di un mondo."
+  ],
+  [
     "AutoForestryDesignations.PlayerPreferences",
     "Preferenze del giocatore"
   ],

@@ -188,6 +188,14 @@
     "Hovra för att markera träd i det här stadiet.\nKlicka för att markera eller avmarkera dem för avverkning."
   ],
   [
+    "AutoForestryDesignations.CloudSync",
+    "Synkronisera via Steam Cloud"
+  ],
+  [
+    "AutoForestryDesignations.CloudSyncTip",
+    "Synkronisera spelarinställningar och standardvärden för nya världar mellan datorer. BDT och AFD delar en fil. När filgränsen nås kan en äldre sparfil bli kvar enbart lokalt. Stäng av för den här modden på den här datorn. Om du slår på igen börjar synkroniseringen nästa gång du laddar en värld."
+  ],
+  [
     "AutoForestryDesignations.PlayerPreferences",
     "Spelarinställningar"
   ],

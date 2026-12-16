@@ -13,6 +13,8 @@
   "AutoForestryDesignations.BucketYoungName": "Young",
   "AutoForestryDesignations.CancelReset": "Cancel",
   "AutoForestryDesignations.ClearDesignationsBtnTip": "Clear all forestry designations in this tower's area.",
+  "AutoForestryDesignations.CloudSync": "Sync via Steam Cloud",
+  "AutoForestryDesignations.CloudSyncTip": "Sync player preferences and new world defaults across PCs. BDT and AFD share one file. At the Cloud file limit, an older save may become local only. Turn off for this mod on this PC. Turning it back on takes effect at the next world load.",
   "AutoForestryDesignations.ConfirmReset": "Confirm reset",
   "AutoForestryDesignations.CreateDesignationsBtn": "Create designations",
   "AutoForestryDesignations.CreateDesignationsBtnTip": "Create forestry designations in the tower area. Hold Shift while clicking to replace existing terrain designations for this scan only. All other filters still apply.",

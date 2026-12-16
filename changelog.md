@@ -1,5 +1,9 @@
 v0.5.3 [unreleased]
 
+- Sync forestry panel preferences and new world defaults across PCs with Steam Cloud. Tower overrides, vehicle orders and current world settings stay in the save. Diagnostic logging stays local.
+- Merge each setting by UTC modification time and propagate resets. Keep the per-mod switch local. First import favors a valid Cloud value over an older preference without a timestamp.
+- Use the AutoHelpers shared writer and preserve other mods' entries. The optional counter experiment is excluded from normal builds.
+
 v0.5.2 [released]
 
 - Split player preferences, current world settings and new world defaults into three tabs with per-setting resets and confirmed tab resets.

@@ -188,6 +188,14 @@
     "悬停可高亮此阶段的树木。\n点击可将其标记或取消标记为采伐。"
   ],
   [
+    "AutoForestryDesignations.CloudSync",
+    "通过 Steam 云同步"
+  ],
+  [
+    "AutoForestryDesignations.CloudSyncTip",
+    "在多台电脑间同步玩家偏好和新世界的默认设置。BDT 和 AFD 共用一个文件。达到云端文件数量上限时，较早的存档可能只保留在本地。可在此电脑上为本模组关闭同步。重新开启后，下次加载世界时生效。"
+  ],
+  [
     "AutoForestryDesignations.PlayerPreferences",
     "玩家偏好设置"
   ],

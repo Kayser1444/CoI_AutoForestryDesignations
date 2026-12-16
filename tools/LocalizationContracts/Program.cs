@@ -27,7 +27,8 @@ string dirPath = Path.Combine(root, "translations");
 Dictionary<string, string> Read(string file) => JsonDocument.Parse(File.ReadAllText(file)).RootElement
     .EnumerateArray().ToDictionary(e => e[0].GetString()!, e => e[1].GetString()!);
 var english = Read(Path.Combine(dirPath, "en.json"));
-Check(english.Count == 82, "Expected the full AFD string set.");
+Check(english.Count == 84 && english.ContainsKey("AutoForestryDesignations.CloudSync") &&
+    english.ContainsKey("AutoForestryDesignations.CloudSyncTip"), "Expected the full AFD string set.");
 string[] locales = { "sv.json", "de.json", "es.json", "it.json", "pt_BR.json", "ru.json", "zh_Hans.json" };
 var bundles = locales.Prepend("en.json").Select(name => Path.Combine(dirPath, name)).ToArray();
 foreach (string file in bundles)

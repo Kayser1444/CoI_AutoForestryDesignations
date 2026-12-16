@@ -47,6 +47,10 @@ namespace AutoForestryDesignations
         private static UiComponent Build(Page page)
         {
             var content = new Column(2.pt()).AlignItemsStretch().PaddingLeft(SETTINGS_SECTION_INDENT).PaddingRight(1.pt());
+            if (page == Page.Player)
+                content.Add(new Toggle(standalone: true).Label(Text.CloudSync.AsFormatted)
+                    .Value(Afd.CloudEnabled).OnValueChanged(Afd.SetCloudEnabled)
+                    .Tooltip(Text.CloudSyncTip.AsFormatted));
             bool Includes(AfdSetting item) => item.Player == (page == Page.Player);
             object Target(AfdSetting item) => page == Page.World ? item.Preferred : item.Factory;
             void Set(AfdSetting item, object value)

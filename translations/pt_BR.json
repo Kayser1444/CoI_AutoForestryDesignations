@@ -188,6 +188,14 @@
     "Passe o cursor para destacar as árvores neste estágio.\nClique para marcá-las ou desmarcá-las para colheita."
   ],
   [
+    "AutoForestryDesignations.CloudSync",
+    "Sincronizar pelo Steam Cloud"
+  ],
+  [
+    "AutoForestryDesignations.CloudSyncTip",
+    "Sincroniza as preferências do jogador e os padrões de novos mundos entre PCs. BDT e AFD compartilham um arquivo. Ao atingir o limite de arquivos, um salvamento antigo pode ficar apenas neste PC. Desative a sincronização deste mod neste PC. Se reativar, ela voltará a funcionar ao carregar um mundo."
+  ],
+  [
     "AutoForestryDesignations.PlayerPreferences",
     "Preferências do jogador"
   ],

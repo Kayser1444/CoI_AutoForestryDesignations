@@ -1,7 +1,7 @@
 {
   "mod": "AutoForestryDesignations",
   "source_file": "src\\AFD.Localization.cs",
-  "total_keys": 82,
+  "total_keys": 84,
   "skip_keys": [
     "DesignerToolkit.ModName",
     "DesignerToolkit.RateLimitItemsPerMin",
@@ -699,7 +699,127 @@
           "Forestry": "林业"
         }
       }
+    },
+    "AutoForestryDesignations.CloudSync": {
+      "en": "Sync via Steam Cloud",
+      "context": "Local toggle under Player preferences.",
+      "de": "Über Steam Cloud synchronisieren",
+      "es": "Sincronizar con Steam Cloud",
+      "fr": null,
+      "it": "Sincronizza con Steam Cloud",
+      "pt": "Sincronizar pelo Steam Cloud",
+      "ru": "Синхронизация через Steam Cloud",
+      "sv": "Synkronisera via Steam Cloud",
+      "zh": "通过 Steam 云同步"
+    },
+    "AutoForestryDesignations.CloudSyncTip": {
+      "en": "Sync player preferences and new world defaults across PCs. BDT and AFD share one file. At the Cloud file limit, an older save may become local only. Turn off for this mod on this PC. Turning it back on takes effect at the next world load.",
+      "context": "Tooltip for the local Steam Cloud toggle.",
+      "de": "Synchronisiert Spielereinstellungen und Vorgaben für neue Welten auf mehreren PCs. BDT und AFD teilen sich eine Datei. Am Dateilimit bleibt ein älterer Spielstand eventuell nur lokal erhalten. Hier kannst du die Synchronisierung für diese Mod auf diesem PC ausschalten. Nach dem Einschalten beginnt sie beim nächsten Laden einer Welt.",
+      "es": "Sincroniza las preferencias del jugador y los valores predeterminados de mundos nuevos entre equipos. BDT y AFD comparten un archivo. Si se alcanza el límite de archivos, una partida antigua podría quedar solo en este equipo. Puedes desactivar la sincronización de este mod en este equipo. Si la reactivas, se aplicará al cargar un mundo.",
+      "fr": null,
+      "it": "Sincronizza le preferenze del giocatore e i valori predefiniti dei nuovi mondi tra PC. BDT e AFD condividono un file. Al limite di file, un vecchio salvataggio potrebbe restare solo in locale. Puoi disattivare la sincronizzazione per questa mod su questo PC. Se la riattivi, riprenderà al prossimo caricamento di un mondo.",
+      "pt": "Sincroniza as preferências do jogador e os padrões de novos mundos entre PCs. BDT e AFD compartilham um arquivo. Ao atingir o limite de arquivos, um salvamento antigo pode ficar apenas neste PC. Desative a sincronização deste mod neste PC. Se reativar, ela voltará a funcionar ao carregar um mundo.",
+      "ru": "Синхронизирует настройки игрока и параметры по умолчанию для новых миров между компьютерами. BDT и AFD используют один файл. При достижении лимита файлов старое сохранение может остаться только на этом компьютере. Синхронизацию можно отключить для этого мода на этом ПК. После включения она возобновится при следующей загрузке мира.",
+      "sv": "Synkronisera spelarinställningar och standardvärden för nya världar mellan datorer. BDT och AFD delar en fil. När filgränsen nås kan en äldre sparfil bli kvar enbart lokalt. Stäng av för den här modden på den här datorn. Om du slår på igen börjar synkroniseringen nästa gång du laddar en värld.",
+      "zh": "在多台电脑间同步玩家偏好和新世界的默认设置。BDT 和 AFD 共用一个文件。达到云端文件数量上限时，较早的存档可能只保留在本地。可在此电脑上为本模组关闭同步。重新开启后，下次加载世界时生效。",
+      "references": {
+        "de": {
+          "New": "Neu",
+          "Off": "Aus",
+          "Default": "Standard",
+          "Back": "Zurück",
+          "Next": "Weiter",
+          "Load": "Beladen",
+          "AND": "UND",
+          "Save": "Speichern",
+          "World": "Welt"
+        },
+        "es": {
+          "New": "Nuevo",
+          "Off": "Apagado",
+          "Default": "Predeterminado",
+          "Back": "Atrás",
+          "Next": "Siguiente",
+          "Load": "Cargar",
+          "AND": "Y",
+          "Save": "Guardado",
+          "World": "Mundo",
+          "Limit": "Límite"
+        },
+        "fr": {
+          "New": "Nouveau",
+          "Off": "Désactivé",
+          "Default": "Par défaut",
+          "Back": "Retour",
+          "Next": "Suivant",
+          "Load": "Charger",
+          "AND": "Et",
+          "Save": "Sauvegarde",
+          "World": "Monde",
+          "Limit": "Limite"
+        },
+        "it": {
+          "New": "Nuovo",
+          "Default": "Predefinita",
+          "Back": "Indietro",
+          "Next": "Successivo",
+          "Load": "Carico",
+          "AND": "E",
+          "Save": "Salvataggi",
+          "World": "Mondo",
+          "Off": "Disattivo",
+          "Limit": "max"
+        },
+        "pt": {
+          "New": "Novo",
+          "Off": "Desligado",
+          "Default": "Padrão",
+          "Back": "Voltar",
+          "Next": "Próximo",
+          "Load": "Carregar",
+          "AND": "E",
+          "Save": "Salvar",
+          "World": "Mundo",
+          "Limit": "Limite"
+        },
+        "ru": {
+          "New": "Создать",
+          "Off": "Отключено",
+          "Default": "Общая",
+          "Back": "Назад",
+          "Next": "Далее",
+          "Load": "Загрузка",
+          "AND": "И",
+          "Save": "Сохранение",
+          "World": "Внешний мир",
+          "Limit": "Ограничить"
+        },
+        "sv": {
+          "New": "Ny",
+          "Off": "Av",
+          "Default": "Standardzonen",
+          "Back": "Tillbaka",
+          "Next": "Nästa",
+          "Load": "Lastning",
+          "AND": "OCH",
+          "Save": "Sparfiler",
+          "World": "Värld",
+          "Limit": "Gräns"
+        },
+        "zh": {
+          "New": "新建",
+          "Off": "关闭",
+          "Default": "默认区域",
+          "Back": "返回",
+          "Next": "下一步",
+          "Load": "装载",
+          "Save": "保存",
+          "World": "外部世界",
+          "Limit": "上限"
+        }
+      }
     }
   },
-  "keys_needing_translation": 82
+  "keys_needing_translation": 16
 }

@@ -242,6 +242,10 @@ namespace AutoForestryDesignations
             "Interaction hint appended to growth bar segment tooltips.");
 
         // --- Settings window ---
+        public static readonly LocStr CloudSync = Loc.Str(
+            "AutoForestryDesignations.CloudSync", "Sync via Steam Cloud", "Local toggle under Player preferences.");
+        public static readonly LocStr CloudSyncTip = Loc.Str(
+            "AutoForestryDesignations.CloudSyncTip", "Sync player preferences and new world defaults across PCs. BDT and AFD share one file. At the Cloud file limit, an older save may become local only. Turn off for this mod on this PC. Turning it back on takes effect at the next world load.", "Tooltip for the local Steam Cloud toggle.");
         public static readonly LocStr PlayerPreferences = Loc.Str(
             "AutoForestryDesignations.PlayerPreferences", "Player preferences", "Forestry settings control.");
         public static readonly LocStr WorldSettings = Loc.Str(
