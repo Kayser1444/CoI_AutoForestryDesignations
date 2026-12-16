@@ -1,4 +1,4 @@
-v0.5.2 [packaged]
+v0.5.2 [released]
 
 - Split player preferences, current world settings and new world defaults into three tabs with per-setting resets and confirmed tab resets.
 - Inherit world defaults per tower and retain explicit overrides until reset. Keep truck assignments and pending orders in the save. Diagnostic verbosity persists via the console.
