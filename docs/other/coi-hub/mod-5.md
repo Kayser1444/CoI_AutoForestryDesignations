@@ -14,6 +14,8 @@ Your save keeps world settings and individual tower overrides. The mod can be ad
 
 ## ✨ Feature List
 
+[🌲 **Manual harvesting**](#manual-harvesting)
+
 [🌱 **Create designations**](#create-designations)
 
 [📊 **Forestry Information panel**](#forestry-information-panel)
@@ -26,6 +28,12 @@ Your save keeps world settings and individual tower overrides. The mod can be ad
 
 [⚙️ **Additional settings**](#additional-settings)
 
+### 🌲 Manual harvesting
+
+Press **H** to see forestry tower boundaries in turquoise. Drag over trees to see the tree count and how much wood they would yield now. Young trees may grow before the harvester reaches them. The preview also works outside tower areas and before you build your first tower.
+
+Right-drag to remove harvest marks. Both numbers turn negative to show what you are removing from the harvest order.
+
 ### 🌱 Create designations
 
 ![image.png](/content-images/b46ea422d98d7706b6d696e6d47785347c2b1a0aa8096118e43472f56f668b0f/image.png)
@@ -34,9 +42,11 @@ Your save keeps world settings and individual tower overrides. The mod can be ad
 
 Click **Create designations** to fill eligible ground and keep existing terrain orders. **Shift-click** to replace mining, dumping or leveling orders for this scan only. All other filters still apply.
 
+Click the gear beside **Create designations** to change planting filters, harvest marking or truck pooling for this tower. **Target yield** stays on the main panel.
+
 - 🍃 **Fertile tiles only** — Keep this on for automatic planting. The tower needs the entire 4×4 plot to be fertile and free of obstructions.
 - 🚚 **Reachable tiles only** — Check every planting position and existing tree for all loaded planters and harvesters, even before you research or assign them. If a vehicle has no suitable stop at its normal distance, AFD checks again two tiles farther out with one extra tile of height tolerance.
-- 🎯 **Target yield** — Set the desired sustainable wood production per in-game month. A scan adds eligible designations until the projected total reaches the target. ∞ means no target.
+- 🎯 **Target yield** — Type the desired wood output per in-game month and press **Enter**. A scan adds eligible designations until projected sustainable production reaches the target. Enter **0** for no target (∞).
 - 🗑️ **Clear designations** — Clear forestry designations instantly without affecting terrain designations.
 
 Changing the filters leaves your existing forest in place. If an older tower used a tile limit, check **Target yield** before creating new designations.
@@ -101,7 +111,7 @@ Open **Mod Settings** and select AFD.
 
 - **Player preferences** remembers whether the forestry designations and information panels start collapsed. Clicking either panel header updates that preference across towers and worlds.
 - **World settings** controls the current save. Towers inherit the planting filters, target yield and truck pooling settings until you override them in the inspector. Use the reset arrow beside an override to follow the world again. **Forestry vehicle optimizations** applies to the whole world.
-- **New world defaults** sets the starting values for future games. Use **Save as new world defaults** on the world tab to copy your current settings.
+- **New world defaults** sets the starting values for future games. Choose **Save as new world defaults** at the bottom right of **World settings** to copy your current settings.
 
 Reset an individual setting with its arrow, or choose **Reset this tab** and confirm. World settings reset to your new world defaults. Player preferences and new world defaults reset to the original values.
 

@@ -55,6 +55,17 @@ internal static class Program
         object target = Setting("TargetYield"), flat = Setting("AvoidFlatTiles");
         object? Read(object item) => Call("TowerValue", tower, item);
         void Change(object value) => Call("ChangeWorldValue", target, value);
+        var editYield = AfdType("AfdModSettingsTab").GetMethod("TargetYieldChange", flags)!
+            .CreateDelegate<Func<string, int, object?, object?, int?>>();
+        Check(editYield("137", 40, tower, tower) == 137, "typed tower yield");
+        Check(editYield("0", 40, tower, tower) == 0, "typed unlimited yield");
+        Check(editYield("40", 40, tower, tower) == null, "unchanged edit preserves inheritance");
+        Check(editYield("137", 40, tower, new object()) == null, "discard edit after tower switch");
+        Check(editYield("137", 40, tower, null) == null, "discard edit after tower deselection");
+        Check(editYield("2147483647", 0, null, null) == int.MaxValue, "typed world yield");
+        foreach (string invalid in new[] { "", "∞", "-1", "3.5", "wood", "2147483648" })
+            Check(editYield(invalid, 40, tower, tower) == null, "reject invalid yield " + invalid);
+
         Change(40);
         Check(Equals(Read(target), 40), "initial inheritance");
         Call("SetTowerValue", tower, target, 40);

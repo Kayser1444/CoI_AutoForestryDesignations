@@ -9,6 +9,7 @@ Instead of painting forestry designations by hand, select a forestry tower and u
 The mod also adds a live **Forestry information** panel to the tower inspector, giving you a quick read on tree count, maturity, sustainable yield, estimated capacity, and growth distribution.
 
 ## ⚙️ Features
+- 🌲 **Manual harvesting** - press **H** to see forestry tower boundaries in turquoise. Drag to see the tree count and how much wood those trees would yield now. They may grow before harvest. Right-drag to remove marks and see both amounts as negative numbers. The counter also works without a tower.
 - 🌱 **Create designations** - scan the tower area and place forestry designations automatically.
 - 🗑️ **Clear designations** - remove forestry designations in the selected tower area without touching other designation types.
 - 🚚 **Reachable tiles only** - check every planting position against all loaded planters and harvesters, including unresearched models.
@@ -16,7 +17,8 @@ The mod also adds a live **Forestry information** panel to the tower inspector, 
 - 🪨 **Avoid flat tiles** - use uneven, rough ground for forestry to preserve flat tiles for buildings.
 - 🍃 **Fertile tiles only** - place designations only where the ground supports tree growth.
 - 📍 **Closest tiles first** - fill reachable candidates by driving distance from the selected tower.
-- 🎯 **Target yield** - request a sustainable wood-per-month output instead of guessing a designation count; ∞ means no target.
+- 🎯 **Target yield** - type the desired wood output per month and press **Enter**. Enter **0** for no target (∞).
+- ⚙️ **Tower settings** - click the gear beside **Create designations** to change the planting filters, harvest marking or truck pooling for this tower.
 - 📊 **Forestry information panel** - inspect tree count, estimated capacity, maturity, sustainable yield, and growth buckets.
 - 🏗️ **Vehicle enqueueing** - order vehicle construction directly from the forestry tower's assignment UI, automatically routed to the closest depot by driving distance. Ordered vehicles are pre-assigned and will automatically join the tower once completed.
 - 🔧 **Configurable defaults** - choose player preferences, world settings and new world defaults. Use the reset arrow on a tower to follow the world setting again.

@@ -18,6 +18,7 @@ using Afd = AutoForestryDesignations.AutoForestryDesignation;
 using Mafi.Core.Buildings.Towers;
 using Mafi.Unity.UiToolkit.Component;
 using Mafi.Unity.UiToolkit.Library;
+using Mafi.Unity.UiToolkit.Library.FloatingPanel;
 using Mafi.Unity.Ui.Library;
 using Row = Mafi.Unity.UiToolkit.Library.Row;
 using UnityEngine;
@@ -99,7 +100,20 @@ namespace AutoForestryDesignations
             createBtn.MarginTopBottom(1.pt());
             clearBtn.MarginTopBottom(1.pt()).AlignSelfEnd();
 
+            var popup = new FloatingColumn(FloaterPositionPolicy.BELOW, keepOpenOnHover: false,
+                openAfterDelay: false, closeOnClickOutside: true);
+            var settings = new PanelWithHeader().Title(Mafi.Core.Tr.Settings_Title.AsFormatted).Width(460.px());
+            popup.Add(settings);
+            var settingsButton = new ButtonIcon(Button.General, Mafi.Unity.Assets.Unity.UserInterface.EntityIcons.Gears_png)
+                .Tooltip(Mafi.Core.Tr.Menu__OpenSettings.AsFormatted).MarginTopBottom(1.pt());
+            settingsButton.OnClick((Action)(() =>
+            {
+                if (popup.IsOpen) popup.Close();
+                else if (getTower() != null) popup.Open(settingsButton);
+            }));
+
             var contentRow = new Row().Gap(3.pt()).AlignItemsEnd();
+            contentRow.Add(settingsButton);
             contentRow.Add(new UiComponent().FlexGrow(1f));
             contentRow.Add(createBtn);
             contentRow.Add(new UiComponent().FlexGrow(1f));
@@ -124,10 +138,10 @@ namespace AutoForestryDesignations
                 {
                     if (getTower() is IAreaManagingTower tower) Afd.SetTowerValue(tower, item, value);
                 }
-                AfdModSettingsTab.AddSteps(row, item, () => Afd.TowerValue(getTower(), item), Set);
+                AfdModSettingsTab.AddSteps(row, item, () => Afd.TowerValue(getTower(), item), Set, getTower);
                 PreferenceUi.AddReset(row, () => Afd.HasOverride(getTower(), item),
                     () => AfdModSettingsTab.ResetTip(AfdLocalization.InheritWorld, item.Current()), () => Set(null));
-                panel.BodyAdd(row);
+                (item == AfdSetting.TargetYield ? panel : settings).BodyAdd(row);
             }
             s_panels[key] = panel;
             return panel;

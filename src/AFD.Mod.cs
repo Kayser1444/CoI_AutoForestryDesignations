@@ -48,6 +48,7 @@ namespace AutoForestryDesignations;
 public sealed class AutoForestryDesignationsMod : IMod, IDisposable
 {
     private Harmony? m_harmony;
+    private HarvestOverlay? m_harvestOverlay;
     private readonly ModSaveLifecycle m_saveLifecycle = new ModSaveLifecycle();
     private IGameLoopEvents? m_gameLoopEvents;
     private ISimLoopEvents? m_simLoopEvents;
@@ -247,6 +248,8 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
 
     private void unsubscribeWorldEvents()
     {
+        m_harvestOverlay?.Dispose();
+        m_harvestOverlay = null;
         DepotCache.Stop();
         if (m_gameLoopEvents != null)
         {
@@ -316,6 +319,14 @@ public sealed class AutoForestryDesignationsMod : IMod, IDisposable
             // Build our UI afterwards; LocStr stays live, but formatted UI text does not.
             AutoForestryDesignation.LogDebug($"Localization: native mod translations, culture='{LocalizationManager.CurrentLangInfo.CultureInfoId}'.");
             RegisterSettingsTabs(resolver);
+            try
+            {
+                m_harvestOverlay = new HarvestOverlay(resolver, gameLoopEvents);
+            }
+            catch (Exception ex)
+            {
+                AutoForestryDesignation.s_log.Exception(ex, "Harvest overlay initialization");
+            }
             try
             {
                 AutoForestryDesignation.SetTreesRenderer(resolver.Resolve<TreesRenderer>());

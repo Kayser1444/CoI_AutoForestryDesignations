@@ -76,22 +76,26 @@ namespace AutoForestryDesignations
                     () => ResetTip(Text.ResetValue, Target(item)), () => Set(item, Target(item)));
                 content.Add(row);
             }
-            content.Add(PreferenceUi.ConfirmReset(Text.ResetPage.AsFormatted, Text.ConfirmReset.AsFormatted,
+            var reset = PreferenceUi.ConfirmReset(Text.ResetPage.AsFormatted, Text.ConfirmReset.AsFormatted,
                 Text.CancelReset.AsFormatted, () =>
                 {
                     foreach (var item in AfdSetting.All)
                         if (Includes(item)) Set(item, Target(item));
-                }));
+                });
             if (page == Page.World)
             {
+                var actions = new Row(2.pt()).AlignItemsCenter().JustifyItemsSpaceBetween();
+                actions.Add(reset.NoShrink());
                 var status = new Label(LocStrFormatted.Empty);
-                content.Add(new ButtonText(Button.Primary, Text.SaveDefaults.AsFormatted, () =>
+                actions.Add(new ButtonText(Button.Primary, Text.SaveDefaults.AsFormatted, () =>
                 {
                     Afd.SaveNewWorldDefaults();
                     status.Value(Text.DefaultsSaved.AsFormatted);
-                }));
-                content.Add(status);
+                }).Compact().FlexShrink(1f).TextOverflow(TextOverflow.Wrap));
+                content.Add(actions);
+                content.Add(status.AlignSelfEnd());
             }
+            else content.Add(reset);
             return content;
         }
 
@@ -102,10 +106,24 @@ namespace AutoForestryDesignations
             ? (flag ? Text.BoolYes : Text.BoolNo).AsFormatted
             : new LocStrFormatted((int)value == 0 ? "\u221e" : value.ToString());
 
-        internal static void AddSteps(Row row, AfdSetting item, Func<object> get, Action<object> set)
+        internal static void AddSteps(Row row, AfdSetting item, Func<object> get, Action<object> set,
+            Func<object?>? getOwner = null)
         {
-            var display = new Display(Format(get())).MinDigits(item.Factory is int ? 4 : 3)
-                .AlignSelfStretch().MarginTopBottom(2.px());
+            row.Add(new Label(item.Label.AsFormatted).Tooltip(item.Tip.AsFormatted));
+            row.Add(new UiComponent().FlexGrow(1f));
+            row.Add(new ButtonIcon(Button.General, "Assets/Unity/UserInterface/General/Minus128.png")
+                .Compact().IconSize(14.px()).OnClick(() => Step(-1), allowKeyPresses: true));
+            if (item == AfdSetting.TargetYield)
+                AddTargetYieldField(row, () => (int)get(), value => set(value), getOwner);
+            else
+            {
+                var display = new Display(Format(get())).MinDigits(3).AlignSelfStretch().MarginTopBottom(2.px());
+                row.Observe(() => (bool)get()).Do(b => display.SetValue(Format(b)));
+                row.Add(display);
+            }
+            row.Add(new ButtonIcon(Button.General, "Assets/Unity/UserInterface/General/Plus128.png")
+                .Compact().IconSize(14.px()).OnClick(() => Step(1), allowKeyPresses: true));
+
             void Step(int direction)
             {
                 if (get() is int current)
@@ -115,20 +133,35 @@ namespace AutoForestryDesignations
                         current >= int.MaxValue - step ? int.MaxValue : current + step);
                 }
                 else set(direction > 0);
-                display.SetValue(Format(get()));
             }
-            if (item.Factory is int)
-                row.Observe(() => (int)get()).Do(n => display.SetValue(Format(n)));
-            else
-                row.Observe(() => (bool)get()).Do(b => display.SetValue(Format(b)));
-            row.Add(new Label(item.Label.AsFormatted).Tooltip(item.Tip.AsFormatted));
-            row.Add(new UiComponent().FlexGrow(1f));
-            row.Add(new ButtonIcon(Button.General, "Assets/Unity/UserInterface/General/Minus128.png")
-                .Compact().IconSize(14.px()).OnClick(() => Step(-1), allowKeyPresses: true));
-            row.Add(display);
-            row.Add(new ButtonIcon(Button.General, "Assets/Unity/UserInterface/General/Plus128.png")
-                .Compact().IconSize(14.px()).OnClick(() => Step(1), allowKeyPresses: true));
         }
+
+        private static void AddTargetYieldField(Row row, Func<int> get, Action<int> set, Func<object?>? getOwner)
+        {
+            var field = new TextField().FlexGrow(0f).Width(112.px()).SelectAllOnFocus()
+                .Text(Format(get())).ClearFocusOnReturn();
+            // The same inspector can be rebound to another tower before the field loses focus.
+            object? editingOwner = null;
+            field.OnFocus(() => editingOwner = getOwner?.Invoke());
+            field.OnEditEnd(text =>
+            {
+                if (TargetYieldChange(text, get(), editingOwner, getOwner?.Invoke()) is int value)
+                    set(value);
+                field.Text(Format(get()));
+            });
+            field.OnEscape(() =>
+            {
+                field.Text(Format(get()));
+                field.Blur();
+            });
+            row.Observe(get).Do(value => field.Text(Format(value)));
+            row.Add(field);
+        }
+
+        // A no-op edit must leave an inherited value linked to the world setting.
+        private static int? TargetYieldChange(string text, int current, object? editingOwner, object? currentOwner) =>
+            ReferenceEquals(editingOwner, currentOwner) && int.TryParse(text, out int value) &&
+            value >= 0 && value != current ? value : null;
 
         private static int ModifierStepSize()
         {

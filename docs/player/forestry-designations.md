@@ -2,7 +2,15 @@
 
 ## Overview
 
-Automatic Forestry Designations adds two buttons to the forestry tower inspector and a live **Forestry information** panel. Instead of painting forestry designations by hand you select a tower and press **Create designations** to fill its area automatically.
+Automatic Forestry Designations adds a **Forestry designations** panel to the forestry tower inspector and a live **Forestry information** panel. Instead of painting forestry designations by hand you select a tower and press **Create designations** to fill its area automatically.
+
+---
+
+## Manual harvesting
+
+Press **H** to see forestry tower boundaries in turquoise. Drag over trees to see the tree count and how much wood they would yield now. Young trees may grow before the harvester reaches them. The preview also works outside tower areas and before you build your first tower.
+
+Right-drag to remove harvest marks. Both numbers turn negative to show what you are removing from the harvest order.
 
 ---
 
@@ -40,6 +48,10 @@ The **New world defaults** tab controls future games. Use **Save as new world de
 
 ### Tower settings
 
+Click the gear beside **Create designations** to open **Settings** for this tower. Click the gear again or click outside to close it.
+
+**Target yield** stays on the main panel. Type a whole number and press **Enter** or click away to apply it. Press **Escape** to cancel. Enter **0** for no target (∞). You can also use the **−** and **+** buttons. Hold **Shift** to step by 10 or **Ctrl** to step by 100.
+
 | Setting | Default | Description |
 |---|---|---|
 | **Avoid tiles with trees** | Off | Skip plots that already contain a tree. |
@@ -48,7 +60,7 @@ The **New world defaults** tab controls future games. Use **Save as new world de
 | **Fertile tiles only** | On | Place designations only where the ground supports tree growth (not rock, sand, or ocean). |
 | **Avoid flat tiles** | Off | Use only uneven, rough tiles for forestry. (This preserves flat tiles for buildings.) |
 | **Reachable tiles only** | On | Require access for every loaded tree planter and harvester. |
-| **Target yield** | ∞ (no target) | Fill eligible managed capacity until projected sustainable wood production reaches this amount per in-game month. The final scan may overshoot. **Shift** / **Ctrl** change the target by 10 / 100. |
+| **Target yield** | ∞ (no target) | Fill eligible managed capacity until projected sustainable wood production reaches this amount per in-game month. The final scan may overshoot. |
 
 Changing the filters leaves existing designations in place. To replace mining, dumping or leveling orders for **one scan**, Shift-click **Create designations**. The button changes color only while hovered with Shift held. Releasing Shift after clicking has no effect on that run.
 

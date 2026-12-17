@@ -1,4 +1,9 @@
-v0.5.4 [unreleased]
+v0.6.0 [unreleased]
+
+- Move the six forestry tower options behind the Settings gear. Keep Target yield on the main panel and allow direct numeric entry there and in the world settings and defaults. The step buttons and reset arrows still work.
+- Align the compact Save as new world defaults button to the right of Reset this tab in World settings.
+
+- Show forestry tower boundaries while the manual harvest tool is active. Show the tree count and current wood yield beside the cursor using the AFD tree and vanilla wood icons. Both numbers turn negative when removing harvest marks.
 
 v0.5.3 [released]
 

@@ -1,3 +1,11 @@
+v0.6.0 | 2026-12-17
+
+* See forestry tower boundaries while using the manual harvest tool
+* Drag to preview the tree count and current wood yield beside the cursor. Right-drag to remove harvest marks and see both amounts as negative numbers
+* Type a monthly **Target yield** directly in the tower inspector, **World settings** or **New world defaults**. Enter **0** for no target (∞)
+* Open the gear beside **Create designations** to change planting filters, harvest marking and truck pooling for that tower
+* Find **Save as new world defaults** on the right of the reset row in **World settings**
+
 v0.5.3 | 2026-12-16
 
 * Sync forestry panel preferences and new world defaults across PCs with Steam Cloud
