@@ -1,4 +1,4 @@
-v0.6.1 [unreleased]
+v0.6.1 [packaged]
 
 - Fixed Shift-click on **Create designations**. The button turned red, but its click handler did not accept modifier keys, so the override scan never started.
 
