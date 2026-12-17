@@ -36,9 +36,7 @@ Right-drag to remove harvest marks. Both numbers turn negative to show what you 
 
 ### 🌱 Create designations
 
-![image.png](/content-images/b46ea422d98d7706b6d696e6d47785347c2b1a0aa8096118e43472f56f668b0f/image.png)
-
-*Automatic designation scanning and placement across eligible tiles in the Forestry Tower area.*
+![](/content-images/d89ca4f8158794368b381c3be215fae9f99cfbd27d900f3e3bf8335e444d69a6/image.png)![](/content-images/0f94dfec659f4dea3aeb969493bbe85cd9058fb48cc36e0c0b3c10151b195c03/image.png)*Automatic designation scanning and placement across eligible tiles in the Forestry Tower area.*
 
 Click **Create designations** to fill eligible ground and keep existing terrain orders. **Shift-click** to replace mining, dumping or leveling orders for this scan only. All other filters still apply.
 
@@ -103,7 +101,7 @@ Enable **Truck pooling** to manage trucks at the tower level. Trucks assigned to
 
 ### ⚙️ Additional settings
 
-![image.png](/content-images/01947ee4e2249fd9281945cc4c9594a6d67b23b288547503237a5d7c903ab668/image.png)
+![](/content-images/28efe8891987be74fb686bcfc73a8f0f14fc285f0791ffc40b4b5bb01391b1d6/image.png)
 
 *Configure world-wide behavior, tower defaults, and interface preferences in AFD's Mod Settings.*
 
@@ -120,8 +118,6 @@ Reset an individual setting with its arrow, or choose **Reset this tab** and con
 **Sync via Steam Cloud** is on by default under **Player preferences**. When Steam Cloud is enabled for Captain of Industry, AFD syncs player preferences and new world defaults across PCs on the same Steam account. Tower overrides, vehicle orders and current world settings stay in the save. Diagnostic logging stays local.
 
 Each setting uses the most recent change, including resets. If you play offline, your changes stay on this PC until you load a world online. Let Steam finish syncing before switching PCs. You can turn sync off separately for each mod on each PC. Turning it back on takes effect the next time you load a world.
-
-BDT and AFD share one Cloud file. If you reach the file limit, Steam may leave an older save on your PC only.
 
 AFD stores player preferences and new world defaults in PlayerPrefs. It imports supported settings from the old ModConfigs file automatically. On a later launch, it removes the file once it has verified the import and checked that the file is unchanged.
 
