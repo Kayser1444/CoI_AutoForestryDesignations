@@ -70,7 +70,7 @@ namespace AutoForestryDesignations
                         Afd.CreateDesignationsForTower(tower, ShiftHeld);
                     }
                     catch (Exception ex) { AutoForestryDesignation.s_log.Warning($"Create button exception: {ex}"); }
-                });
+                }, allowKeyPresses: true);
             bool hovered = false;
             createBtn.OnMouseEnterLeave(() => hovered = true, () => hovered = false);
             createBtn.Observe(() => hovered && ShiftHeld).Do(replace =>

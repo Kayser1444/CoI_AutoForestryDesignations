@@ -1,5 +1,7 @@
 v0.6.1 [unreleased]
 
+- Fixed Shift-click on **Create designations**. The button turned red, but its click handler did not accept modifier keys, so the override scan never started.
+
 v0.6.0 [released]
 
 - Move the six forestry tower options behind the Settings gear. Keep Target yield on the main panel and allow direct numeric entry there and in the world settings and defaults. The step buttons and reset arrows still work.

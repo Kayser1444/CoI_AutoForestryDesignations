@@ -81,8 +81,12 @@ On 0.8.8d build 633, AFD test 1 (24 May 2026, 10-27-33) contained 97 plots accep
 - Each fresh vehicle started at the scanner's pathable origin near the tower. The probe cleared nearby trees for spacing, added missing forestry designations and assigned vanilla jobs directly. Planters received a sapling. Harvesters received a mature tree of the same species at the tested position. The probe required a completed job, a counter increment and either a new tree and consumed sapling or a removed tree with wood in cargo. It did not substitute navigation or change working limits.
 - Both sessions used unsaved simulation state. The test did not cover autonomous target selection, normal growth, delivery to trucks, KPIE vehicles or all possible terrain. Turning off the fertility filter can admit mixed plots that need terrain improvement before the tower will plant.
 
-## Remaining interactive checks
+## Shift-click regression in 0.6.1
+
+On 17 December 2026, Kayser confirmed the fix passed in-game testing. The offline check compared the compiled button binding with Unity's pointer activation rules. A plain left-click worked in both versions. Shift + left-click failed in 0.6.0 and passed in 0.6.1.
+
+## Interactive checks
 
 1. Hold Shift away from the Create designations button, then hover and release Shift. Verify that only the hovered button changes color and the label and size remain stable.
-2. Place terrain orders across a test forest. Compare an ordinary click with a Shift-click and release Shift during the scan. Verify the replacement decision stays fixed for each run.
+2. Set **Target yield** to ∞ and place a leveling order on an otherwise eligible plot in the tower area. Click **Create designations** normally and verify the order stays. Hold Shift through the left-button release on the red button, then release Shift during the scan. Verify the plot gets a forestry designation. The color change alone does not establish that the click started a scan. Repeat with the other Shift key. A subsequent plain click must again protect new terrain orders.
 3. Save and reopen a disposable world with an explicit override equal to the world setting. Change the world setting, check that the tower stays pinned, then reset it and confirm inheritance.

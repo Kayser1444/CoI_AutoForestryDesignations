@@ -1,3 +1,7 @@
+v0.6.1 | 2026-12-17
+
+* Fixed: Shift-clicking **Create designations** now replaces mining, dumping or leveling orders on eligible tiles for that scan
+
 v0.6.0 | 2026-12-17
 
 * See forestry tower boundaries while using the manual harvest tool

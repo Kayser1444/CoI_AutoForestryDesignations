@@ -38,7 +38,7 @@ Right-drag to remove harvest marks. Both numbers turn negative to show what you 
 
 ![](/content-images/d89ca4f8158794368b381c3be215fae9f99cfbd27d900f3e3bf8335e444d69a6/image.png)![](/content-images/0f94dfec659f4dea3aeb969493bbe85cd9058fb48cc36e0c0b3c10151b195c03/image.png)*Automatic designation scanning and placement across eligible tiles in the Forestry Tower area.*
 
-Click **Create designations** to fill eligible ground and keep existing terrain orders. **Shift-click** to replace mining, dumping or leveling orders for this scan only. All other filters still apply.
+Click **Create designations** to fill eligible ground and keep existing terrain orders. To replace mining, dumping or leveling orders on eligible tiles, hold **Shift** until you release the mouse button on **Create designations**. The button turns red. You can release Shift once the scan starts. All other filters still apply.
 
 Click the gear beside **Create designations** to change planting filters, harvest marking or truck pooling for this tower. **Target yield** stays on the main panel.
 
