@@ -1,3 +1,5 @@
+v0.6.1 [unreleased]
+
 v0.6.0 [released]
 
 - Move the six forestry tower options behind the Settings gear. Keep Target yield on the main panel and allow direct numeric entry there and in the world settings and defaults. The step buttons and reset arrows still work.
