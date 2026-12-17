@@ -1,3 +1,5 @@
+v0.5.4 [unreleased]
+
 v0.5.3 [released]
 
 - Sync forestry panel preferences and new world defaults across PCs with Steam Cloud. Tower overrides, vehicle orders and current world settings stay in the save. Diagnostic logging stays local.
